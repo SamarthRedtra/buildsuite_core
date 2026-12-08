@@ -58,11 +58,30 @@ def seed_delivery_types():
 	return created
 
 
+def ensure_root_supplier_group():
+	"""Return a group Supplier Group to parent under, creating ERPNext's root node when a site
+	that never completed the setup wizard has no Supplier Group tree at all. Idempotent."""
+	parent = frappe.db.get_value("Supplier Group", {"is_group": 1}, "name")
+	if parent:
+		return parent
+	root = "All Supplier Groups"
+	if not frappe.db.exists("Supplier Group", root):
+		frappe.get_doc(
+			{
+				"doctype": "Supplier Group",
+				"supplier_group_name": root,
+				"is_group": 1,
+				"parent_supplier_group": "",
+			}
+		).insert(ignore_permissions=True)
+	return root
+
+
 def seed_subcontractor_supplier_group():
 	"""A 'Subcontractor' Supplier Group so subcontractor Suppliers group cleanly. Idempotent."""
 	if frappe.db.exists("Supplier Group", "Subcontractor"):
 		return
-	parent = frappe.db.get_value("Supplier Group", {"is_group": 1}, "name") or "All Supplier Groups"
+	parent = ensure_root_supplier_group()
 	frappe.get_doc(
 		{"doctype": "Supplier Group", "supplier_group_name": "Subcontractor", "parent_supplier_group": parent}
 	).insert(ignore_permissions=True)

@@ -90,7 +90,11 @@ def _ensure_supplier_extensions():
 def _ensure_supplier_group():
 	if frappe.db.exists("Supplier Group", SUPPLIER_GROUP):
 		return
-	parent = frappe.db.get_value("Supplier Group", {"is_group": 1}, "name") or "All Supplier Groups"
+	from buildsuite_core.buildsuite_core.doctype.subcontractor.seed_subcontract import (
+		ensure_root_supplier_group,
+	)
+
+	parent = ensure_root_supplier_group()
 	frappe.get_doc(
 		{"doctype": "Supplier Group", "supplier_group_name": SUPPLIER_GROUP, "parent_supplier_group": parent}
 	).insert(ignore_permissions=True)

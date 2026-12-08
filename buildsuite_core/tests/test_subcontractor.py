@@ -90,3 +90,38 @@ class TestSubcontractor(BuildSuiteTestCase):
 		names = {s["name"] for s in api.list_subcontractors()}
 		self.assertIn(sub.name, names)
 		self.assertNotIn(other.name, names)
+
+	def test_ensure_root_supplier_group_returns_existing_group(self):
+		from buildsuite_core.buildsuite_core.doctype.subcontractor.seed_subcontract import (
+			ensure_root_supplier_group,
+		)
+
+		before = frappe.db.count("Supplier Group")
+		parent = ensure_root_supplier_group()
+		self.assertTrue(frappe.db.exists("Supplier Group", {"name": parent, "is_group": 1}))
+		self.assertEqual(frappe.db.count("Supplier Group"), before, "must not create a duplicate root")
+
+	def test_ensure_root_supplier_group_creates_root_when_tree_is_bare(self):
+		"""On a site that never ran the setup wizard, no Supplier Group exists; the helper must
+		create ERPNext's 'All Supplier Groups' root (empty parent) rather than link to a missing one."""
+		from unittest.mock import MagicMock, patch
+
+		from buildsuite_core.buildsuite_core.doctype.subcontractor import seed_subcontract as seed
+
+		created = {}
+
+		def fake_get_doc(payload):
+			created.update(payload)
+			return MagicMock()
+
+		with (
+			patch.object(seed.frappe.db, "get_value", return_value=None),
+			patch.object(seed.frappe.db, "exists", return_value=False),
+			patch.object(seed.frappe, "get_doc", side_effect=fake_get_doc),
+		):
+			parent = seed.ensure_root_supplier_group()
+
+		self.assertEqual(parent, "All Supplier Groups")
+		self.assertEqual(created.get("supplier_group_name"), "All Supplier Groups")
+		self.assertEqual(created.get("is_group"), 1)
+		self.assertEqual(created.get("parent_supplier_group"), "")
