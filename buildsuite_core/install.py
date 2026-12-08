@@ -15,6 +15,11 @@ def after_install():
 	create_custom_fields(CUSTOM_FIELD, ignore_validate=True)
 	make_property_setters()
 	seed_master_data()
+	# Configure the MAX PRO demo_test Odoo connection on a fresh install (patches are marked
+	# done on install without running, so the connection setup is invoked directly here).
+	from buildsuite_core.patches.configure_odoo_test_connection import apply_demo_odoo_settings
+
+	apply_demo_odoo_settings()
 
 
 def after_migrate():

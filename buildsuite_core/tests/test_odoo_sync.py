@@ -629,11 +629,19 @@ class TestOdooSync(BuildSuiteTestCase):
 		with self.assertRaises(OdooAuthError):
 			client.authenticate()
 
-	def test_api_key_falls_back_to_site_config(self):
+	def test_api_key_resolution_order(self):
+		from buildsuite_core.patches.configure_odoo_test_connection import DEFAULT_API_KEY
+
 		settings = frappe._dict(odoo_url="https://odoo.example", database="db", login="api@example.com")
+		# No form key, no site_config key -> the bundled default is the last resort.
 		settings.get_password = lambda *a, **k: None
+		conf_without_key = {k: v for k, v in frappe.local.conf.items() if k != "odoo_api_key"}
+		with patch.object(frappe.local, "conf", frappe._dict(conf_without_key)):
+			self.assertEqual(engine.build_client(settings)._api_key, DEFAULT_API_KEY)
+		# site_config beats the bundled default.
 		with patch.dict(frappe.local.conf, {"odoo_api_key": "FROM-SITE-CONFIG"}):
 			self.assertEqual(engine.build_client(settings)._api_key, "FROM-SITE-CONFIG")
+		# A key on the form beats both.
 		settings.get_password = lambda *a, **k: "FROM-FORM"
 		with patch.dict(frappe.local.conf, {"odoo_api_key": "FROM-SITE-CONFIG"}):
 			self.assertEqual(engine.build_client(settings)._api_key, "FROM-FORM")
