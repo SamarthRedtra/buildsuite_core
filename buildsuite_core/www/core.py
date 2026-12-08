@@ -13,6 +13,11 @@ no_cache = 1
 
 
 def get_context():
+	if frappe.session.user == "Guest":
+		from buildsuite_core.hooks import APP_ROUTE
+
+		frappe.local.flags.redirect_location = f"/login?redirect-to=/{APP_ROUTE}"
+		raise frappe.Redirect(http_status_code=302)  # temporary: never cache a login bounce
 	if not has_app_permission():
 		frappe.throw(_("You do not have permission to access Redtra Suite"), frappe.PermissionError)
 

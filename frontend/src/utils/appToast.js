@@ -10,6 +10,7 @@
  * in App.vue. Each entry is auto-removed after `duration` ms.
  */
 import { ref } from "vue";
+import { emitLearningEvent } from "@/utils/learningEvents";
 
 export const toasts = ref([]);
 let _id = 0;
@@ -20,6 +21,7 @@ let _id = 0;
  * @param {number} [duration=4000] ms before auto-dismiss
  */
 export function showToast(message, type = "success", duration = 4000) {
+	if (type === "success") emitLearningEvent("saved", { message });
 	const id = _id++;
 	toasts.value.push({ id, message, type });
 	setTimeout(() => {

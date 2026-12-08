@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref, watch } from "vue";
+import { computed, onMounted, ref, watch } from "vue";
 import { useRoute, RouterLink } from "vue-router";
 import { useDataStore } from "@/stores";
 import { useSessionStore } from "@/stores/session";
@@ -8,6 +8,11 @@ import LogoIcon from "@/components/LogoIcon.vue";
 import RoleSwitcher from "@/components/RoleSwitcher.vue";
 import CompanySwitcher from "@/components/CompanySwitcher.vue";
 import GlobalSearchPalette from "@/components/GlobalSearchPalette.vue";
+import LearnToggle from "@/components/learning/LearnToggle.vue";
+import LearningCard from "@/components/learning/LearningCard.vue";
+import LearningDesk from "@/components/learning/LearningDesk.vue";
+import CoachOverlay from "@/components/learning/CoachOverlay.vue";
+import { useLearningStore } from "@/stores/learning";
 import UserAvatar from "@/components/UserAvatar.vue";
 import { getWorkspaceIconPath } from "@/utils/workspaceIcons";
 import { getDeskUrl, logout, getSessionUser } from "@/utils/session";
@@ -17,6 +22,9 @@ const store = useDataStore();
 const session = useSessionStore();
 const { userName } = useUserNames();
 const searchOpen = ref(false);
+// Learning Desk: one state load on boot; everything else waits for learning mode.
+const learning = useLearningStore();
+onMounted(() => learning.init());
 // Mobile sidebar drawer state. The sidebar is always visible on lg+ and
 // collapses to a slide-in drawer below that breakpoint.
 const sidebarOpen = ref(false);
@@ -204,7 +212,8 @@ const navGroups = computed(() => {
 			items: buildsuiteItems,
 		});
 	}
-	if (erpnextItems.length) {
+	// Hidden-desk mode: the ERPNext links would only bounce back to /core.
+	if (erpnextItems.length && session.access.deskAccess !== false) {
 		groups.push({
 			key: "erpnext",
 			title: "ERPNext",
@@ -287,6 +296,7 @@ const navGroups = computed(() => {
 						<div class="text-[10px] text-brand-700 mt-0.5">Core edition</div>
 					</div>
 					<button
+						v-if="session.access.deskAccess !== false"
 						type="button"
 						class="w-full text-left flex items-center gap-2 px-3 py-1.5 text-xs text-ink-700 hover:bg-ink-50"
 						@click="goToDesktop"
@@ -414,6 +424,7 @@ const navGroups = computed(() => {
 						:is="item.external ? 'a' : 'RouterLink'"
 						v-for="item in renderItems(group)"
 						:key="item.slug || item.to"
+						:data-tour="item.slug ? `nav:${item.slug}` : null"
 						v-bind="
 							item.external
 								? { href: item.href }
@@ -521,6 +532,7 @@ const navGroups = computed(() => {
 					</svg>
 				</button>
 				<div class="ml-auto flex items-center gap-1 sm:gap-2">
+					<LearnToggle />
 					<!-- Theme toggle — sun in dark mode, moon in light mode -->
 					<button
 						type="button"
@@ -629,5 +641,8 @@ const navGroups = computed(() => {
 		</div>
 
 		<GlobalSearchPalette v-model:open="searchOpen" />
+		<LearningCard />
+		<LearningDesk />
+		<CoachOverlay />
 	</div>
 </template>

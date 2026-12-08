@@ -107,7 +107,15 @@ onMounted(() => reload({ withCounts: true }));
 const editing = ref(null);
 const saving = ref(false);
 const formError = ref("");
-const form = ref({ code: "", description: "", category: "", uom: "", currentRate: 0, itemCode: "", supplyMethod: "Non-stock" });
+const form = ref({
+	code: "",
+	description: "",
+	category: "",
+	uom: "",
+	currentRate: 0,
+	itemCode: "",
+	supplyMethod: "Non-stock",
+});
 const rateRes = ref(null);
 
 const drawer = computed(() => rateRes.value?.doc || null);
@@ -325,6 +333,7 @@ async function removeRate() {
 				v-if="canCreate('rateMaster')"
 				type="button"
 				class="desk-save-btn"
+				data-tour="rate-master-new"
 				@click="startAdd"
 			>
 				+ New rate
@@ -483,10 +492,28 @@ async function removeRate() {
 					</div>
 					<div class="grid grid-cols-2 gap-3">
 						<DeskField label="Supply method">
-							<DeskSelect v-model="form.supplyMethod"><option>Purchase</option><option>Manufacture</option><option>Non-stock</option></DeskSelect>
+							<DeskSelect v-model="form.supplyMethod"
+								><option>Purchase</option>
+								<option>Manufacture</option>
+								<option>Non-stock</option></DeskSelect
+							>
 						</DeskField>
-						<DeskField label="ERPNext Item" :hint="form.supplyMethod === 'Non-stock' ? 'Optional for non-stock resources.' : 'Required for material planning.'">
-							<DeskLinkPicker v-model="form.itemCode" doctype="Item" label-field="item_name" value-field="name" :search-fields="['item_name', 'item_code', 'name']" placeholder="Map item…" />
+						<DeskField
+							label="ERPNext Item"
+							:hint="
+								form.supplyMethod === 'Non-stock'
+									? 'Optional for non-stock resources.'
+									: 'Required for material planning.'
+							"
+						>
+							<DeskLinkPicker
+								v-model="form.itemCode"
+								doctype="Item"
+								label-field="item_name"
+								value-field="name"
+								:search-fields="['item_name', 'item_code', 'name']"
+								placeholder="Map item…"
+							/>
 						</DeskField>
 					</div>
 					<DeskField label="Description" required>
@@ -507,7 +534,7 @@ async function removeRate() {
 								@change="formError = ''"
 							/>
 						</DeskField>
-						<DeskField label="Current rate (₹)" required>
+						<DeskField :label="`Current rate (${$cur})`" required>
 							<DeskInput
 								v-model.number="form.currentRate"
 								type="number"
@@ -591,7 +618,8 @@ async function removeRate() {
 							<span class="text-xs text-ink-500">per {{ drawer.unit }}</span>
 						</div>
 						<div class="text-[11px] text-ink-500 mt-2">
-							{{ drawer.supplyMethod }}<span v-if="drawer.itemCode"> · {{ drawer.itemCode }}</span>
+							{{ drawer.supplyMethod
+							}}<span v-if="drawer.itemCode"> · {{ drawer.itemCode }}</span>
 						</div>
 					</div>
 

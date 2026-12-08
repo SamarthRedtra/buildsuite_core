@@ -6,6 +6,7 @@ Discovered by bench via the module-level `commands` list. Usage:
 """
 
 import click
+from frappe.commands import pass_context
 
 
 @click.command("change-app-route")
@@ -125,9 +126,47 @@ def import_waterproofing_project(site, workbook_path, apply_changes=False, allow
 		frappe.destroy()
 
 
+@click.command("buildsuite-setup-demo")
+@click.option(
+	"--stage",
+	type=click.Choice(["all", "erpnext", "bootstrap", "data"]),
+	default="all",
+	help="Run one stage only (default: all). Every stage is idempotent.",
+)
+@pass_context
+def setup_demo(context, stage="all"):
+	"""Set up a realistic Qatar contractor demo (Al Wakra Building Contracting WLL).
+
+	Runs the ERPNext setup wizard if needed, the BuildSuite bootstrap a fresh site lacks,
+	then loads the demo dataset. Safe to re-run: nothing is duplicated."""
+	import frappe
+	from frappe.commands import get_site
+
+	frappe.init(site=get_site(context))
+	frappe.connect()
+	frappe.set_user("Administrator")
+	try:
+		from buildsuite_core.demo import builders, setup
+
+		if stage in ("all", "erpnext"):
+			setup.setup_erpnext()
+		if stage in ("all", "bootstrap"):
+			setup.bootstrap_buildsuite()
+		if stage in ("all", "data"):
+			summary = builders.load_all()
+			click.echo(summary)
+		frappe.db.commit()
+	except Exception:
+		frappe.db.rollback()
+		raise
+	finally:
+		frappe.destroy()
+
+
 commands = [
 	change_app_route,
 	retire_legacy_apps,
 	import_salary_sheet,
 	import_waterproofing_project,
+	setup_demo,
 ]

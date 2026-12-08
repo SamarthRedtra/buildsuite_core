@@ -8,6 +8,7 @@ import { usePageTitle } from "@/composables/usePageTitle";
 
 import { computed, ref, watch } from "vue";
 import { useRouter, RouterLink } from "vue-router";
+import { useSessionStore } from "@/stores/session";
 import { useDataStore } from "@/stores";
 import { createDataAdapter } from "@/data/adapters";
 import { useDocTypeList } from "@/composables/useDocTypeList";
@@ -34,16 +35,18 @@ import { boqToSalesOrder, createBoqMaterialRequest } from "@/data/contractApi";
 
 const props = defineProps({ id: { type: String, required: true } });
 const router = useRouter();
+const session = useSessionStore();
+// With the ERPNext desk hidden, open the in-app screen instead of a desk form that would
+// only bounce back to /core.
+function openDocument(deskPath, appRoute) {
+	if (session.access.deskAccess !== false) window.open(deskPath, "_blank", "noopener");
+	else router.push(appRoute);
+}
 const adapter = createDataAdapter(useDataStore());
 const confirmDialog = useConfirm();
 // Gate BOQ mutations by the persona's capability, not just docstatus. `canSubmit` is
 // aliased to canSubmitCap to avoid colliding with the local draft-status computed below.
-const {
-	canEdit,
-	canDelete,
-	canCreate,
-	canSubmit: canSubmitCap,
-} = usePermissions();
+const { canEdit, canDelete, canCreate, canSubmit: canSubmitCap } = usePermissions();
 
 // === Data load: BOQ header + the three child levels ===
 const boqResource = adapter.read("BOQ", props.id, { fields: ["*"] });
@@ -478,19 +481,20 @@ function openActualSource(e) {
 	if (e.source_doctype === "Subcontractor Bill") {
 		router.push(`/subcontractor-bills/${e.source_name}`);
 	} else if (e.source_doctype === "Stock Entry") {
-		window.open(`/app/stock-entry/${encodeURIComponent(e.source_name)}`, "_blank", "noopener");
+		openDocument(
+			`/app/stock-entry/${encodeURIComponent(e.source_name)}`,
+			`/material-consumption/${encodeURIComponent(e.source_name)}`
+		);
 	} else if (e.source_doctype === "Expense Entry") {
-		window.open(
+		openDocument(
 			`/app/expense-entry/${encodeURIComponent(e.source_name)}`,
-			"_blank",
-			"noopener"
+			"/project-finance/expenses"
 		);
 	} else if (e.source_doctype === "Labour Cost Sheet") {
-		window.open(
-			`/app/labour-cost-sheet/${encodeURIComponent(e.source_name)}`,
-			"_blank",
-			"noopener"
-		);
+		openDocument(`/app/labour-cost-sheet/${encodeURIComponent(e.source_name)}`, {
+			name: "record-edit",
+			params: { doctype: "Labour Cost Sheet", name: e.source_name },
+		});
 	}
 }
 const COST_TYPE_TONE = {
@@ -1080,9 +1084,7 @@ async function deleteSubItemConfirm(si) {
 }
 
 // Primary action dispatcher — Submit when Draft, Approve when Submitted.
-const showPrimary = computed(
-	() => (canSubmit.value || canApprove.value) && canSubmitCap("boq")
-);
+const showPrimary = computed(() => (canSubmit.value || canApprove.value) && canSubmitCap("boq"));
 const primaryLabel = computed(() =>
 	canSubmit.value ? "Submit for approval" : canApprove.value ? "Approve" : ""
 );
@@ -1094,9 +1096,16 @@ function primaryAction() {
 async function createSalesOrder() {
 	try {
 		const result = await boqToSalesOrder(boq.value.id);
-		showToast(result.already_created ? `Sales Order ${result.sales_order} already exists.` : `Draft Sales Order ${result.sales_order} created.`);
+		showToast(
+			result.already_created
+				? `Sales Order ${result.sales_order} already exists.`
+				: `Draft Sales Order ${result.sales_order} created.`
+		);
 		reloadTree();
-		window.open(`/app/sales-order/${result.sales_order}`, "_blank");
+		openDocument(`/app/sales-order/${result.sales_order}`, {
+			name: "record-edit",
+			params: { doctype: "Sales Order", name: result.sales_order },
+		});
 	} catch (err) {
 		showToast(err.message || "Could not create Sales Order", "error");
 	}
@@ -1104,8 +1113,15 @@ async function createSalesOrder() {
 async function createMaterialRequest(supplyMethod) {
 	try {
 		const result = await createBoqMaterialRequest(boq.value.id, supplyMethod);
-		showToast(result.already_created ? `${result.material_request} already exists.` : `${supplyMethod} Material Request ${result.material_request} created.`);
-		window.open(`/app/material-request/${result.material_request}`, "_blank");
+		showToast(
+			result.already_created
+				? `${result.material_request} already exists.`
+				: `${supplyMethod} Material Request ${result.material_request} created.`
+		);
+		openDocument(
+			`/app/material-request/${result.material_request}`,
+			`/procurement/material-requests/${encodeURIComponent(result.material_request)}`
+		);
 	} catch (err) {
 		showToast(err.message || `Could not create ${supplyMethod} Material Request`, "error");
 	}
@@ -1163,10 +1179,30 @@ const breadcrumbs = computed(() => {
 							style="border-radius: 2px"
 							@click="createSalesOrder"
 						>
-							{{ boq.salesOrder ? `Open Sales Order ${boq.salesOrder}` : 'Create Sales Order' }}
+							{{
+								boq.salesOrder
+									? `Open Sales Order ${boq.salesOrder}`
+									: "Create Sales Order"
+							}}
 						</button>
-						<button v-if="boq.status === 'Approved'" type="button" class="text-xs px-2 py-1 border border-ink-200 bg-white hover:bg-ink-50" style="border-radius: 2px" @click="createMaterialRequest('Purchase')">Purchase requirements</button>
-						<button v-if="boq.status === 'Approved'" type="button" class="text-xs px-2 py-1 border border-ink-200 bg-white hover:bg-ink-50" style="border-radius: 2px" @click="createMaterialRequest('Manufacture')">Manufacturing requirements</button>
+						<button
+							v-if="boq.status === 'Approved'"
+							type="button"
+							class="text-xs px-2 py-1 border border-ink-200 bg-white hover:bg-ink-50"
+							style="border-radius: 2px"
+							@click="createMaterialRequest('Purchase')"
+						>
+							Purchase requirements
+						</button>
+						<button
+							v-if="boq.status === 'Approved'"
+							type="button"
+							class="text-xs px-2 py-1 border border-ink-200 bg-white hover:bg-ink-50"
+							style="border-radius: 2px"
+							@click="createMaterialRequest('Manufacture')"
+						>
+							Manufacturing requirements
+						</button>
 						<!-- Compare toggle — LEFT AS-IS per prompt (Phase-5 prelude: Revision Compare page).
                  Uses brand-green styling and rounded corners deliberately. -->
 						<button
@@ -1401,6 +1437,7 @@ const breadcrumbs = computed(() => {
 						v-if="isEditable && canEdit('boq')"
 						type="button"
 						class="desk-save-btn"
+						data-tour="boq-add-group"
 						@click="openAddGroup"
 					>
 						+ Add Group
@@ -1424,7 +1461,7 @@ const breadcrumbs = computed(() => {
 					<div class="px-3 py-2 text-right">Total Qty</div>
 					<div class="px-3 py-2 text-right">Act Qty</div>
 					<div class="px-3 py-2 text-right">Remain</div>
-					<div class="px-3 py-2 text-right">Rate (₹)</div>
+					<div class="px-3 py-2 text-right">Rate ({{ $cur }})</div>
 					<div class="px-3 py-2 text-right">Planned</div>
 					<div class="px-3 py-2 text-right">Committed</div>
 					<div class="px-3 py-2 text-right">Cost actual</div>
@@ -1943,6 +1980,7 @@ const breadcrumbs = computed(() => {
 							v-if="isEditable && !searching && canEdit('boq')"
 							class="grid items-center border-b border-dashed border-ink-200 cursor-pointer hover:bg-brand-50"
 							:style="treeGridStyle"
+							data-tour="boq-add-item"
 							@click="openAddItem(g.id)"
 						>
 							<div></div>
@@ -2038,7 +2076,12 @@ const breadcrumbs = computed(() => {
 						>
 							Cancel
 						</button>
-						<button v-if="canEdit('boq')" type="button" @click="saveGroup" class="desk-save-btn">
+						<button
+							v-if="canEdit('boq')"
+							type="button"
+							@click="saveGroup"
+							class="desk-save-btn"
+						>
 							{{ groupModal.mode === "add" ? "Create group" : "Save changes" }}
 						</button>
 					</div>
@@ -2126,7 +2169,7 @@ const breadcrumbs = computed(() => {
 								<DeskInput v-model="itemForm.plannedQty" type="number" />
 							</DeskField>
 							<DeskField
-								label="Rate (₹)"
+								:label="`Rate (${$cur})`"
 								:hint="itemForm.assemblyId ? 'Auto from Assembly' : ''"
 							>
 								<DeskInput v-model="itemForm.rate" type="number" />
@@ -2192,7 +2235,12 @@ const breadcrumbs = computed(() => {
 						>
 							Cancel
 						</button>
-						<button v-if="canEdit('boq')" type="button" @click="saveItem" class="desk-save-btn">
+						<button
+							v-if="canEdit('boq')"
+							type="button"
+							@click="saveItem"
+							class="desk-save-btn"
+						>
 							{{ itemModal.mode === "add" ? "Create item" : "Save changes" }}
 						</button>
 					</div>
@@ -2257,10 +2305,8 @@ const breadcrumbs = computed(() => {
 									:key="rm.id"
 									:value="rm.id"
 								>
-									{{ rm.code }} · {{ rm.description }} · ₹{{
-										rm.currentRate
-									}}
-									per {{ rm.unit }}
+									{{ rm.code }} · {{ rm.description }} · {{ $cur }}
+									{{ rm.currentRate }} per {{ rm.unit }}
 								</option>
 							</DeskSelect>
 						</DeskField>
@@ -2278,7 +2324,7 @@ const breadcrumbs = computed(() => {
 							>
 								<DeskInput v-model="subItemForm.qtyPerUnit" type="number" />
 							</DeskField>
-							<DeskField label="Rate (₹)">
+							<DeskField :label="`Rate (${$cur})`">
 								<DeskInput v-model="subItemForm.rate" type="number" />
 							</DeskField>
 							<DeskField label="Amount" hint="qty × rate (auto)">
@@ -2298,7 +2344,12 @@ const breadcrumbs = computed(() => {
 						>
 							Cancel
 						</button>
-						<button v-if="canEdit('boq')" type="button" @click="saveSubItem" class="desk-save-btn">
+						<button
+							v-if="canEdit('boq')"
+							type="button"
+							@click="saveSubItem"
+							class="desk-save-btn"
+						>
 							{{ subItemModal.mode === "add" ? "Create sub-item" : "Save changes" }}
 						</button>
 					</div>

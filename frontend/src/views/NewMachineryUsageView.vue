@@ -194,10 +194,10 @@ const breadcrumbs = [
 					</DeskSelect>
 				</DeskField>
 
-				<DeskField label="Rate (₹)">
+				<DeskField :label="`Rate (${$cur})`">
 					<DeskInput v-model.number="form.rate" type="number" min="0" />
 				</DeskField>
-				<DeskField label="Fuel cost (₹)">
+				<DeskField :label="`Fuel cost (${$cur})`">
 					<DeskInput v-model.number="form.fuel_cost" type="number" min="0" />
 				</DeskField>
 				<DeskField label="Total">

@@ -115,12 +115,19 @@ def sales_order_to_progress_invoice(sales_order, billing_percentage=100, posting
 		row.amount = flt(row.qty) * flt(row.rate)
 		row.project = so.project
 	si.project = so.project
+	# Advances were allocated against the full order value when the invoice was mapped.
+	# Clear them and allocate again once the totals reflect this progress percentage, so
+	# an advance larger than one progress bill is recovered within the project's cap.
 	si.flags.ignore_permissions = True
 	si.set_missing_values()
+	si.set("advances", [])
 	si.posting_date = posting_date or nowdate()
 	si.set_posting_time = 1
 	si.due_date = si.posting_date
 	si.calculate_taxes_and_totals()
+	if si.get("allocate_advances_automatically"):
+		si.set_advances()
+		si.calculate_taxes_and_totals()
 	si.insert()
 	return {
 		"sales_invoice": si.name,

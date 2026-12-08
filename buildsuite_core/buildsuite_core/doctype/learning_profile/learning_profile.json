@@ -1,0 +1,172 @@
+{
+ "actions": [],
+ "creation": "2026-12-08 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "user",
+  "total_xp",
+  "level",
+  "column_break_prefs",
+  "learning_mode",
+  "open_on_start",
+  "sound",
+  "read_aloud",
+  "help_level",
+  "section_state",
+  "desk_dismissed",
+  "active_lesson",
+  "active_mode",
+  "column_break_cert",
+  "certificate_code",
+  "certified_on",
+  "section_progress",
+  "lessons",
+  "badges"
+ ],
+ "fields": [
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "label": "User",
+   "options": "User",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "total_xp",
+   "fieldtype": "Int",
+   "label": "Total XP",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "level",
+   "fieldtype": "Int",
+   "label": "Level",
+   "read_only": 1,
+   "default": "1",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_prefs",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "learning_mode",
+   "fieldtype": "Check",
+   "label": "Learning Mode",
+   "default": "1"
+  },
+  {
+   "fieldname": "open_on_start",
+   "fieldtype": "Check",
+   "label": "Open the Desk on Start",
+   "default": "1"
+  },
+  {
+   "fieldname": "sound",
+   "fieldtype": "Check",
+   "label": "Sound Effects",
+   "default": "1"
+  },
+  {
+   "fieldname": "read_aloud",
+   "fieldtype": "Check",
+   "label": "Read Aloud",
+   "default": "0"
+  },
+  {
+   "fieldname": "help_level",
+   "fieldtype": "Select",
+   "label": "Help Level",
+   "options": "Full\nBrief\nOff",
+   "default": "Full"
+  },
+  {
+   "fieldname": "section_state",
+   "fieldtype": "Section Break",
+   "label": "Desk State"
+  },
+  {
+   "fieldname": "desk_dismissed",
+   "fieldtype": "Check",
+   "label": "Desk Dismissed"
+  },
+  {
+   "fieldname": "active_lesson",
+   "fieldtype": "Data",
+   "label": "Active Lesson"
+  },
+  {
+   "fieldname": "active_mode",
+   "fieldtype": "Select",
+   "label": "Active Mode",
+   "options": "\nWatch\nTry"
+  },
+  {
+   "fieldname": "column_break_cert",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "certificate_code",
+   "fieldtype": "Data",
+   "label": "Certificate Claim Code",
+   "read_only": 1
+  },
+  {
+   "fieldname": "certified_on",
+   "fieldtype": "Datetime",
+   "label": "Certified On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_progress",
+   "fieldtype": "Section Break",
+   "label": "Progress"
+  },
+  {
+   "fieldname": "lessons",
+   "fieldtype": "Table",
+   "label": "Lessons",
+   "options": "Learning Lesson Progress"
+  },
+  {
+   "fieldname": "badges",
+   "fieldtype": "Table",
+   "label": "Badges",
+   "options": "Learning Badge Award"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-08 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "BuildSuite Core",
+ "name": "Learning Profile",
+ "owner": "Administrator",
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "email": 1,
+   "print": 1,
+   "share": 1
+  }
+ ],
+ "autoname": "field:user",
+ "naming_rule": "By fieldname",
+ "title_field": "user",
+ "track_changes": 1
+}

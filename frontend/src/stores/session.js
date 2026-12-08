@@ -51,6 +51,9 @@ export const useSessionStore = defineStore("session", {
 				roles: Array.isArray(context.roles) ? context.roles : [],
 				persona: context.persona || null,
 				reason: context.reason || (context.allowed ? "ok" : "missing_role"),
+				// False while BuildSuite Core Settings hides the ERPNext desk (older
+				// backends don't send it: treat as allowed).
+				deskAccess: context.desk_access !== false,
 			};
 			this.developerMode = Boolean(context.developer_mode);
 			this.lastCheckedAt = Date.now();

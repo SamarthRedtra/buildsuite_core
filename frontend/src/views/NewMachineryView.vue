@@ -130,7 +130,7 @@ const breadcrumbs = [
 					</DeskSelect>
 				</DeskField>
 
-				<DeskField label="Rate (₹)">
+				<DeskField :label="`Rate (${$cur})`">
 					<DeskInput v-model.number="form.rate" type="number" min="0" />
 				</DeskField>
 				<DeskField label="Rate unit">

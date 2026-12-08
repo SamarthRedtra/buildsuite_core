@@ -461,7 +461,7 @@ usePageTitle(() => wp.value?.name);
 					<DeskField label="Expected end date" :error="errors.endDate">
 						<DeskInput v-model="form.endDate" type="date" />
 					</DeskField>
-					<DeskField label="Budget (₹)">
+					<DeskField :label="`Budget (${$cur})`">
 						<DeskInput v-model="form.budget" type="number" />
 					</DeskField>
 					<DeskField label="Status">

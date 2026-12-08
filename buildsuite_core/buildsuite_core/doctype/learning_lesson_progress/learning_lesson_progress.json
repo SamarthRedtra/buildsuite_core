@@ -1,0 +1,68 @@
+{
+ "actions": [],
+ "creation": "2026-12-08 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "lesson",
+  "status",
+  "steps_done",
+  "started_on",
+  "completed_on",
+  "xp"
+ ],
+ "fields": [
+  {
+   "fieldname": "lesson",
+   "fieldtype": "Data",
+   "label": "Lesson",
+   "in_list_view": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Not Started\nIn Progress\nDone",
+   "default": "Not Started",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "steps_done",
+   "fieldtype": "Small Text",
+   "label": "Steps Done",
+   "description": "JSON list of completed step ids"
+  },
+  {
+   "fieldname": "started_on",
+   "fieldtype": "Datetime",
+   "label": "Started On",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "completed_on",
+   "fieldtype": "Datetime",
+   "label": "Completed On",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "xp",
+   "fieldtype": "Int",
+   "label": "XP",
+   "in_list_view": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-08 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "BuildSuite Core",
+ "name": "Learning Lesson Progress",
+ "owner": "Administrator",
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "permissions": [],
+ "istable": 1,
+ "editable_grid": 1
+}

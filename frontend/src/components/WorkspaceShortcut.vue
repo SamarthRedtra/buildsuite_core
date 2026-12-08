@@ -44,6 +44,11 @@ const bindings = computed(() => {
 	return { href: props.href || "#" };
 });
 const iconSlug = computed(() => resolveWorkspaceIconSlug(props.icon));
+// Learning Desk spotlight anchor: "tile:/rate-master" for a tile linking to /rate-master.
+const tourId = computed(() => {
+	const path = typeof props.to === "string" ? props.to : props.to?.path;
+	return path ? `tile:${path}` : null;
+});
 
 function onClick(e) {
 	if (props.prevent) e.preventDefault();
@@ -54,6 +59,7 @@ function onClick(e) {
 	<component
 		:is="tag"
 		v-bind="bindings"
+		:data-tour="tourId"
 		class="bg-white border border-ink-200 hover:border-brand-400 hover:shadow-sm p-4 transition-all group block"
 		style="border-radius: 8px"
 		@click="onClick"

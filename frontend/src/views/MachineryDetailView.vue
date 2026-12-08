@@ -4,6 +4,7 @@
 import { computed, ref, watch } from "vue";
 import { useRouter, RouterLink } from "vue-router";
 import { useDataStore } from "@/stores";
+import { useSessionStore } from "@/stores/session";
 import { useConfirm } from "@/composables/useConfirm";
 import { usePermissions } from "@/composables/usePermissions";
 import { useFormErrors } from "@/composables/useFormErrors";
@@ -23,6 +24,7 @@ import StatusBadge from "@/components/StatusBadge.vue";
 
 const props = defineProps({ id: String });
 const router = useRouter();
+const session = useSessionStore();
 const confirmDialog = useConfirm();
 const adapter = createDataAdapter(useDataStore());
 const { canCreate, canEdit, canDelete } = usePermissions();
@@ -223,9 +225,13 @@ const breadcrumbs = computed(() => [
 				>
 				<DeskField label="Status"><StatusBadge :status="doc.status" /></DeskField>
 				<DeskField v-if="doc.ownership === 'Owned'" label="Linked asset (ERPNext)">
-					<DeskLink v-if="doc.asset" :href="`/app/asset/${doc.asset}`" target="_blank">{{
-						doc.asset
-					}}</DeskLink>
+					<DeskLink
+						v-if="doc.asset && session.access.deskAccess !== false"
+						:href="`/app/asset/${doc.asset}`"
+						target="_blank"
+						>{{ doc.asset }}</DeskLink
+					>
+					<div v-else-if="doc.asset" class="text-sm text-ink-800">{{ doc.asset }}</div>
 					<div v-else class="text-sm text-ink-400">— not linked —</div>
 				</DeskField>
 				<DeskField label="Company"
@@ -292,7 +298,7 @@ const breadcrumbs = computed(() => [
 						<option>Hired</option></DeskSelect
 					>
 				</DeskField>
-				<DeskField label="Rate (₹)"
+				<DeskField :label="`Rate (${$cur})`"
 					><DeskInput v-model.number="form.rate" type="number" min="0"
 				/></DeskField>
 				<DeskField label="Rate Unit">

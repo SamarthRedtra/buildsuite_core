@@ -2,6 +2,7 @@ import frappe
 from frappe import _
 
 from buildsuite_core.permissions.setup import BUILDSUITE_ROLES
+from buildsuite_core.utils.routing import has_desk_access
 
 # Roles permitted to open the BuildSuite Core app. System Manager is always allowed;
 # the BuildSuite personas are sourced from the permission seed to avoid drift.
@@ -66,5 +67,8 @@ def get_access_context():
 			"persona": persona,
 			"reason": reason,
 			"developer_mode": developer_mode,
+			# False while BuildSuite Core Settings hides the ERPNext desk; the SPA then
+			# drops its links into /app instead of offering a page that bounces back.
+			"desk_access": has_desk_access(user),
 		}
 	)

@@ -1,0 +1,285 @@
+{
+ "actions": [],
+ "creation": "2026-12-07 22:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "connection_section",
+  "enabled",
+  "odoo_url",
+  "database",
+  "login",
+  "api_key",
+  "connection_column",
+  "company",
+  "connection_status",
+  "last_checked_on",
+  "defaults_section",
+  "sale_journal_id",
+  "purchase_journal_id",
+  "bank_journal_id",
+  "analytic_plan_id",
+  "defaults_column",
+  "post_invoices",
+  "confirm_orders",
+  "amount_tolerance",
+  "max_attempts",
+  "scope_section",
+  "sync_customers",
+  "sync_suppliers",
+  "sync_items",
+  "sync_projects",
+  "sync_tasks",
+  "scope_column",
+  "sync_sales_orders",
+  "sync_purchase_orders",
+  "sync_sales_invoices",
+  "sync_purchase_invoices",
+  "sync_payments",
+  "mapping_section",
+  "tax_map",
+  "journal_map",
+  "uom_map"
+ ],
+ "fields": [
+  {
+   "fieldname": "connection_section",
+   "fieldtype": "Section Break",
+   "label": "Connection"
+  },
+  {
+   "default": "0",
+   "description": "Documents are only sent while this is on.",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enable Odoo Sync"
+  },
+  {
+   "default": "https://demo.maxpro.qa",
+   "description": "Base URL, e.g. https://demo.maxpro.qa (the /jsonrpc path is added)",
+   "fieldname": "odoo_url",
+   "fieldtype": "Data",
+   "label": "Odoo URL",
+   "mandatory_depends_on": "enabled"
+  },
+  {
+   "fieldname": "database",
+   "fieldtype": "Data",
+   "label": "Database",
+   "mandatory_depends_on": "enabled"
+  },
+  {
+   "fieldname": "login",
+   "fieldtype": "Data",
+   "label": "Login",
+   "mandatory_depends_on": "enabled"
+  },
+  {
+   "fieldname": "api_key",
+   "fieldtype": "Password",
+   "label": "API Key",
+   "mandatory_depends_on": "enabled"
+  },
+  {
+   "fieldname": "connection_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Only documents of this company are sent. Leave empty for all companies.",
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "connection_status",
+   "fieldtype": "Small Text",
+   "label": "Connection Status",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_checked_on",
+   "fieldtype": "Datetime",
+   "label": "Last Checked On",
+   "read_only": 1
+  },
+  {
+   "description": "Record IDs from the Odoo database. Test Connection fills empty ones and lists the options.",
+   "fieldname": "defaults_section",
+   "fieldtype": "Section Break",
+   "label": "Odoo Defaults"
+  },
+  {
+   "fieldname": "sale_journal_id",
+   "fieldtype": "Int",
+   "label": "Customer Invoice Journal ID"
+  },
+  {
+   "fieldname": "purchase_journal_id",
+   "fieldtype": "Int",
+   "label": "Vendor Bill Journal ID"
+  },
+  {
+   "description": "Used for payments whose bank account has no row in Journal Mapping",
+   "fieldname": "bank_journal_id",
+   "fieldtype": "Int",
+   "label": "Default Bank Journal ID"
+  },
+  {
+   "description": "Plan for the analytic account created per project",
+   "fieldname": "analytic_plan_id",
+   "fieldtype": "Int",
+   "label": "Analytic Plan ID"
+  },
+  {
+   "fieldname": "defaults_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "description": "Off: invoices stay in draft in Odoo, and payments against them cannot be sent.",
+   "fieldname": "post_invoices",
+   "fieldtype": "Check",
+   "label": "Post Invoices in Odoo"
+  },
+  {
+   "default": "1",
+   "fieldname": "confirm_orders",
+   "fieldtype": "Check",
+   "label": "Confirm Orders in Odoo"
+  },
+  {
+   "default": "0.05",
+   "description": "If Odoo's total differs from ERPNext's grand total by more, the record stays in draft and the sync fails.",
+   "fieldname": "amount_tolerance",
+   "fieldtype": "Float",
+   "label": "Allowed Total Difference"
+  },
+  {
+   "default": "5",
+   "fieldname": "max_attempts",
+   "fieldtype": "Int",
+   "label": "Automatic Retries"
+  },
+  {
+   "description": "A document's customer, supplier, items and project are always sent when the document needs them, even if their own switch is off.",
+   "fieldname": "scope_section",
+   "fieldtype": "Section Break",
+   "label": "What to Sync"
+  },
+  {
+   "default": "1",
+   "fieldname": "sync_customers",
+   "fieldtype": "Check",
+   "label": "Customers"
+  },
+  {
+   "default": "1",
+   "fieldname": "sync_suppliers",
+   "fieldtype": "Check",
+   "label": "Suppliers"
+  },
+  {
+   "default": "1",
+   "fieldname": "sync_items",
+   "fieldtype": "Check",
+   "label": "Items"
+  },
+  {
+   "default": "1",
+   "fieldname": "sync_projects",
+   "fieldtype": "Check",
+   "label": "Projects"
+  },
+  {
+   "default": "0",
+   "fieldname": "sync_tasks",
+   "fieldtype": "Check",
+   "label": "Tasks"
+  },
+  {
+   "fieldname": "scope_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "sync_sales_orders",
+   "fieldtype": "Check",
+   "label": "Sales Orders"
+  },
+  {
+   "default": "1",
+   "fieldname": "sync_purchase_orders",
+   "fieldtype": "Check",
+   "label": "Purchase Orders"
+  },
+  {
+   "default": "1",
+   "fieldname": "sync_sales_invoices",
+   "fieldtype": "Check",
+   "label": "Sales Invoices"
+  },
+  {
+   "default": "1",
+   "fieldname": "sync_purchase_invoices",
+   "fieldtype": "Check",
+   "label": "Purchase Invoices (incl. Subcontractor Bills)"
+  },
+  {
+   "default": "1",
+   "fieldname": "sync_payments",
+   "fieldtype": "Check",
+   "label": "Payment Entries"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "mapping_section",
+   "fieldtype": "Section Break",
+   "label": "Mappings"
+  },
+  {
+   "fieldname": "tax_map",
+   "fieldtype": "Table",
+   "label": "Tax Mapping",
+   "options": "Odoo Tax Map"
+  },
+  {
+   "fieldname": "journal_map",
+   "fieldtype": "Table",
+   "label": "Journal Mapping",
+   "options": "Odoo Journal Map"
+  },
+  {
+   "description": "Only needed where the UOM name differs between ERPNext and Odoo",
+   "fieldname": "uom_map",
+   "fieldtype": "Table",
+   "label": "UOM Mapping",
+   "options": "Odoo UOM Map"
+  }
+ ],
+ "grid_page_length": 50,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-07 22:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "BuildSuite Core",
+ "name": "Odoo Integration Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

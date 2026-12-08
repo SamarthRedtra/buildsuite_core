@@ -83,12 +83,18 @@ def get_workspace_reports(workspace: str):
 	can open the workspace)."""
 	if workspace not in _SLUGS:
 		return []
+	from buildsuite_core.utils.routing import has_desk_access
+
 	settings = frappe.get_single(SETTINGS)
+	desk_ok = has_desk_access()
 	out = []
 	for row in settings.reports:
 		if row.workspace != workspace:
 			continue
 		tile = _resolve(row.as_dict())
+		# Desk-only reports (Report Builder) would just bounce back while the desk is hidden.
+		if tile and not desk_ok and tile["route"].startswith("/app/"):
+			continue
 		if tile:
 			out.append(tile)
 	return out

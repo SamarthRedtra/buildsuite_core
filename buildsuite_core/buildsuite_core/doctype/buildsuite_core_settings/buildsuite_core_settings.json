@@ -10,7 +10,9 @@
   "subcontract_section",
   "default_subcontractor_expense_account",
   "finance_section",
-  "default_petty_cash_account"
+  "default_petty_cash_account",
+  "navigation_section",
+  "hide_desk"
  ],
  "fields": [
   {
@@ -55,12 +57,24 @@
    "fieldtype": "Link",
    "label": "Default Petty Cash Account",
    "options": "Account"
+  },
+  {
+   "fieldname": "navigation_section",
+   "fieldtype": "Section Break",
+   "label": "Navigation"
+  },
+  {
+   "default": "0",
+   "description": "Send everyone except Administrator to Redtra Suite (/core) when they open the ERPNext desk (/app, /desk). Login also lands on /core.",
+   "fieldname": "hide_desk",
+   "fieldtype": "Check",
+   "label": "Hide ERPNext Desk"
   }
  ],
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2026-07-15 20:52:17.220438",
+ "modified": "2026-12-08 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "BuildSuite Core",
  "name": "BuildSuite Core Settings",

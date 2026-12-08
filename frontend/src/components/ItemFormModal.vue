@@ -247,7 +247,7 @@ async function onDelete() {
 					</div>
 
 					<DeskField
-						label="Standard rate (₹)"
+						:label="`Standard rate (${$cur})`"
 						:error="errors.standard_rate"
 						hint="Default rate pre-filled on MR / PO lines — editable per document."
 					>

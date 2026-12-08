@@ -498,7 +498,7 @@ async function save() {
 										"
 										@click="form.discount_type = '₹'"
 									>
-										₹
+										{{ $cur }}
 									</button>
 									<button
 										type="button"

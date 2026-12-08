@@ -256,6 +256,14 @@ doc_events = {
 	# Guard the core scheduling Task Types (Activity/Milestone/Inspection) from
 	# deletion; admin-added types stay freely deletable.
 	"Task Type": {"on_trash": "buildsuite_core.utils.task_type.protect_core_task_types"},
+	# Odoo sync (off unless enabled in Odoo Integration Settings). Each handler returns at
+	# once for doctypes it does not track, and only writes an outbox row: the network call
+	# happens in a background job after commit.
+	"*": {
+		"on_update": "buildsuite_core.integrations.odoo.events.on_update",
+		"on_submit": "buildsuite_core.integrations.odoo.events.on_submit",
+		"on_cancel": "buildsuite_core.integrations.odoo.events.on_cancel",
+	},
 }
 # 	"*": {
 # 		"on_update": "method",
@@ -266,7 +274,11 @@ doc_events = {
 # Scheduled Tasks
 # ---------------
 
-scheduler_events = {"daily": ["buildsuite_core.utils.task.update_delayed_tasks"]}
+scheduler_events = {
+	"daily": ["buildsuite_core.utils.task.update_delayed_tasks"],
+	# Odoo sync outbox: records the after-commit job missed, and failed ones due for retry.
+	"cron": {"*/5 * * * *": ["buildsuite_core.integrations.odoo.engine.process_queue"]},
+}
 
 # scheduler_events = {
 # 	"all": [
@@ -324,7 +336,10 @@ scheduler_events = {"daily": ["buildsuite_core.utils.task.update_delayed_tasks"]
 
 # Request Events
 # ----------------
-# before_request = ["buildsuite_core.utils.before_request"]
+# Hide the ERPNext desk (BuildSuite Core Settings → Hide ERPNext Desk): desk URLs bounce
+# to /core for everyone but Administrator, and login lands on /core.
+before_request = ["buildsuite_core.utils.routing.redirect_desk"]
+get_website_user_home_page = "buildsuite_core.utils.routing.home_page"
 # after_request = ["buildsuite_core.utils.after_request"]
 
 # Job Events

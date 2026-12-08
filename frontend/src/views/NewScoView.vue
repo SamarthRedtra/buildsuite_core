@@ -134,7 +134,7 @@ const breadcrumbs = [
 					/>
 				</DeskField>
 				<DeskField
-					label="Cost impact (₹)"
+					:label="`Cost impact (${$cur})`"
 					hint="Positive = added cost to the project; negative = a saving."
 				>
 					<DeskInput v-model.number="form.impact" type="number" step="1000" />

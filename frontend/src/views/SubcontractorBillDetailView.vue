@@ -1184,7 +1184,7 @@ const accountFilters = computed(() =>
 									"
 									@click="discType = '₹'"
 								>
-									₹
+									{{ $cur }}
 								</button>
 							</div>
 						</div>

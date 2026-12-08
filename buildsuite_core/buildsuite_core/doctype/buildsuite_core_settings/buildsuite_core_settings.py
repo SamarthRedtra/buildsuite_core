@@ -17,4 +17,9 @@ class BuildSuiteCoreSettings(Document):
 		rate_master_update_threshold: DF.Percent
 	# end: auto-generated types
 
-	pass
+	def on_update(self):
+		# Login destination is cached per user; a Hide Desk change must take effect at once.
+		if self.has_value_changed("hide_desk"):
+			from buildsuite_core.utils.routing import clear_home_page_cache
+
+			clear_home_page_cache()

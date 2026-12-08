@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from "vue-router";
 import { useSessionStore } from "@/stores/session";
+import { useLearningStore } from "@/stores/learning";
 import { getLoginUrl } from "@/utils/session";
 import { APP_ROUTE, APP_TITLE } from "@/utils/appRoute";
 
@@ -26,6 +27,7 @@ const PAGE_TITLES = {
 	"progress-entry-new": "New Progress Entry",
 	"progress-entry-detail": "Task Progress Entry",
 	schedule: "Schedule",
+	"learning-certificate": "Learning certificate",
 	sco: "Scope Change Orders",
 	"sco-new": "Raise Scope Change Order",
 	"sco-detail": "Scope Change Order",
@@ -221,6 +223,11 @@ const routes = [
 				path: "schedule",
 				name: "schedule",
 				component: () => import("@/views/ScheduleView.vue"),
+			},
+			{
+				path: "learning/certificate",
+				name: "learning-certificate",
+				component: () => import("@/views/LearningCertificateView.vue"),
 			},
 			{ path: "sco", name: "sco", component: () => import("@/views/ScoView.vue") },
 			{
@@ -997,9 +1004,12 @@ router.beforeEach(async (to) => {
 
 // Set a distinct browser title per route. A view may further refine it (e.g. to a
 // record name) via usePageTitle once its data loads.
-router.afterEach((to) => {
+router.afterEach((to, from) => {
 	const label = PAGE_TITLES[to.name];
 	document.title = label ? `${label} · ${APP_TITLE}` : APP_TITLE;
+	// Learning Desk: a screen reached may complete a lesson step; leaving a "new" form
+	// for the record's page means something was just created.
+	useLearningStore().onRoute(to, from);
 });
 
 export default router;

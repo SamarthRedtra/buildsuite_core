@@ -1,4 +1,5 @@
 import { createApp } from "vue";
+import { currencySymbol } from "@/utils/format";
 import { createPinia } from "pinia";
 import { setConfig } from "frappe-ui-config";
 import { frappeRequest } from "frappe-ui-frappe-request";
@@ -41,6 +42,8 @@ async function mountApp() {
 	await hydrateDevBoot();
 
 	const app = createApp(App);
+	// Site currency symbol for labels ($cur in templates) — e.g. "Rate (QAR)".
+	app.config.globalProperties.$cur = currencySymbol();
 	const pinia = createPinia();
 
 	setConfig("resourceFetcher", frappeRequest);

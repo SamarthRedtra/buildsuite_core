@@ -215,7 +215,7 @@ const breadcrumbs = [{ label: "Project Finance", to: "/project-finance" }, { lab
 				</div>
 				<div class="flex items-center gap-1.5">
 					<span class="text-[11px] uppercase tracking-wider text-ink-500 font-medium"
-						>₹</span
+						>{{ $cur }}</span
 					>
 					<input
 						v-model.number="amtMin"

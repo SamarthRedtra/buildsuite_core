@@ -133,7 +133,7 @@ const net = computed(() => totalHave.value - totalOwe.value);
 
 			<p class="text-[11px] text-ink-400 print:hidden">
 				Supplier/customer advances and own-pocket reimbursements aren't broken out yet —
-				shown as ₹0 until modelled.
+				shown as 0 until modelled.
 			</p>
 		</div>
 	</DeskPage>

@@ -67,6 +67,7 @@ const statusList = computed(() => {
 			</div>
 			<div
 				data-test="page-actions"
+				data-tour="page-actions"
 				class="flex items-center gap-2 flex-shrink-0 print:hidden"
 			>
 				<slot name="actions" />

@@ -182,7 +182,7 @@ const subtitle = computed(
 				to="/rate-master"
 				class="text-xs px-2 py-1 border border-ink-200 bg-white hover:bg-ink-50"
 				style="border-radius: 2px"
-				>₹ Rate Master</DeskLink
+				>{{ $cur }} Rate Master</DeskLink
 			>
 			<button v-if="canCreate('boq')" type="button" class="desk-save-btn" @click="openNew">
 				+ New BOQ

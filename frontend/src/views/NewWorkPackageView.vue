@@ -187,7 +187,7 @@ const subtitle = computed(() =>
 					<DeskField label="Expected end date" :error="errors.endDate">
 						<DeskInput v-model="form.endDate" type="date" />
 					</DeskField>
-					<DeskField label="Budget (₹)">
+					<DeskField :label="`Budget (${$cur})`">
 						<DeskInput v-model="form.budget" type="number" placeholder="0" />
 					</DeskField>
 					<DeskField label="Status">

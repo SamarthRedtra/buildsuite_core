@@ -203,6 +203,50 @@ class TestContractManufacturing(BuildSuiteTestCase):
 		self.assertEqual(invoice.items[0].so_detail, so.items[0].name)
 		self.assertEqual(invoice.items[0].qty, 5)
 
+	def test_progress_invoice_recovers_a_large_advance_within_the_cap(self):
+		"""An advance bigger than one progress bill used to be allocated in full against the
+		whole order value, so the reduced invoice failed. It must be capped per invoice."""
+		from buildsuite_core.api.contract import boq_to_sales_order, sales_order_to_progress_invoice
+		from buildsuite_core.api.invoice import record_advance
+
+		customer = frappe.get_doc(
+			{
+				"doctype": "Customer",
+				"customer_name": f"BS Advance Customer {self._n}",
+				"customer_group": frappe.db.get_value("Customer Group", {"is_group": 0}, "name"),
+				"territory": frappe.db.get_value("Territory", {"is_group": 0}, "name"),
+			}
+		).insert(ignore_permissions=True)
+		project = self._make_project(company=self.company)
+		project.customer = customer.name
+		project.enable_advance_recovery = 1
+		project.advance_recovery_percentage = 10
+		project.save(ignore_permissions=True)
+		service = self._item("ADVANCE", stock=False)
+		resource = self._resource(service, "Non-stock", 100)
+		boq = self._approved_boq(project, [(resource, 100)])
+		so = frappe.get_doc(
+			"Sales Order",
+			boq_to_sales_order(
+				boq.name,
+				frappe.as_json({"items": [{"item_code": service.name, "qty": 100, "rate": 100}]}),
+			)["sales_order"],
+		)
+		so.submit()
+		bank = frappe.db.get_value(
+			"Account", {"company": self.company, "account_type": ["in", ["Bank", "Cash"]], "is_group": 0}
+		)
+		if not bank:
+			self.skipTest("No bank or cash account on the test company")
+		# Advance of 1,000 against a 1,000 first bill (10% of 10,000): more than its 10% cap.
+		record_advance(customer.name, 1000, "2026-09-01", bank, "Cash", f"ADV-{self._n}")
+
+		invoice = frappe.get_doc(
+			"Sales Invoice", sales_order_to_progress_invoice(so.name, 10, "2026-09-08")["sales_invoice"]
+		)
+		self.assertEqual(invoice.grand_total, 1000)
+		self.assertEqual(invoice.total_advance, 100)
+
 	def test_manufacturing_wrappers_preserve_project(self):
 		from buildsuite_core.api.manufacturing import (
 			create_project_transfer,

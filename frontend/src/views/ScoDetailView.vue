@@ -429,7 +429,7 @@ const breadcrumbs = computed(() => [
 					><DeskInput v-model="form.title"
 				/></DeskField>
 				<DeskField
-					label="Cost impact (₹)"
+					:label="`Cost impact (${$cur})`"
 					hint="Positive = added cost; negative = a saving."
 					><DeskInput v-model.number="form.impact" type="number" step="1000"
 				/></DeskField>

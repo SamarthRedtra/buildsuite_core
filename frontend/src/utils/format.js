@@ -33,6 +33,22 @@ export function fmtCompactCurrency(value, currency = defs().currency || 'INR') {
   }).format(Number(value) || 0)
 }
 
+// Symbol (or code) for the site currency, for field labels: ₹ for INR, "QAR" for QAR.
+export function currencySymbol(currency = defs().currency || 'INR') {
+  try {
+    const part = new Intl.NumberFormat(currency === 'INR' ? 'en-IN' : 'en-US', {
+      style: 'currency',
+      currency,
+      currencyDisplay: 'narrowSymbol',
+    })
+      .formatToParts(0)
+      .find((p) => p.type === 'currency')
+    return part ? part.value : currency
+  } catch (e) {
+    return currency
+  }
+}
+
 // Legacy aliases — now follow the site currency, not hardcoded ₹.
 export const fmtINR = fmtCurrency
 export const fmtCompactINR = fmtCompactCurrency
