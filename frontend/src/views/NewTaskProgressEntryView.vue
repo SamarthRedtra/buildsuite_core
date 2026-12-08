@@ -363,7 +363,7 @@ function cancel() {
 const WEATHER_OPTIONS = ["Clear", "Rainy", "Hot", "Cold", "Storm"];
 
 const breadcrumbs = [
-	{ label: "Redtra Suite", to: "/" },
+	{ label: "MaxPro Suite", to: "/" },
 	{ label: "Task Progress Entry", to: "/progress-entries" },
 	{ label: "New" },
 ];

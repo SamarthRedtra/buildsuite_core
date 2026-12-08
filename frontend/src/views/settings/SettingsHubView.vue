@@ -14,7 +14,7 @@ import { getWorkspaceIconPath } from "@/utils/workspaceIcons";
 const store = useDataStore();
 const router = useRouter();
 
-const breadcrumbs = [{ label: "Redtra Suite", to: "/" }, { label: "Settings" }];
+const breadcrumbs = [{ label: "MaxPro Suite", to: "/" }, { label: "Settings" }];
 
 const isAdmin = computed(() => store.isAdmin);
 const isBSA = computed(() => store.isBSA);
@@ -77,13 +77,13 @@ const groups = computed(() => [
 		],
 	},
 	{
-		title: "Redtra Suite product settings",
+		title: "MaxPro Suite product settings",
 		tiles: [
 			{
 				slug: "core",
 				icon: "puzzle",
-				label: "Redtra Suite Settings",
-				desc: "Org-wide Redtra Suite toggles — company segregation, default project type, default company.",
+				label: "MaxPro Suite Settings",
+				desc: "Org-wide MaxPro Suite toggles — company segregation, default project type, default company.",
 				to: "/settings/core",
 				adminOnly: true,
 			},

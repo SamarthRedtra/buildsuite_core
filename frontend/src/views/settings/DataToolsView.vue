@@ -59,7 +59,7 @@ function exportData() {
 }
 
 const breadcrumbs = [
-	{ label: "Redtra Suite", to: "/" },
+	{ label: "MaxPro Suite", to: "/" },
 	{ label: "Settings", to: "/settings" },
 	{ label: "Data Tools" },
 ];

@@ -51,7 +51,7 @@ function onRowClick(row) {
 }
 
 const breadcrumbs = [
-	{ label: "Redtra Suite", to: "/" },
+	{ label: "MaxPro Suite", to: "/" },
 	{ label: "Settings", to: "/settings" },
 	{ label: "Personas" },
 ];

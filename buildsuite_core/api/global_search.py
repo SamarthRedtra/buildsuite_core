@@ -1,4 +1,4 @@
-"""Permission-aware command-palette search for Redtra Suite and ERPNext records."""
+"""Permission-aware command-palette search for MaxPro Suite and ERPNext records."""
 
 from urllib.parse import quote
 

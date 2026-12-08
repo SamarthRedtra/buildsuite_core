@@ -170,7 +170,7 @@ function onCancel() {
 }
 
 const breadcrumbs = computed(() => [
-	{ label: "Redtra Suite", to: "/" },
+	{ label: "MaxPro Suite", to: "/" },
 	{ label: "Procurement", to: "/procurement" },
 	{ label: "Purchase Orders", to: "/procurement/purchase-orders" },
 	isEdit.value

@@ -34,7 +34,7 @@ function progressBarColor(p) {
 	return TONE_BAR[p.tone] || "bg-success-500";
 }
 
-const breadcrumbs = [{ label: "Redtra Suite", to: "/" }, { label: "Dashboard" }];
+const breadcrumbs = [{ label: "MaxPro Suite", to: "/" }, { label: "Dashboard" }];
 </script>
 
 <template>

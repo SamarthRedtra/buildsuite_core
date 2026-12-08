@@ -58,7 +58,7 @@ async function onSave() {
 }
 
 const breadcrumbs = [
-  { label: 'Redtra Suite', to: '/' },
+  { label: 'MaxPro Suite', to: '/' },
   { label: 'Estimation', to: '/estimation' },
   { label: 'Estimate Template', to: '/estimate-template' },
   { label: 'New' },

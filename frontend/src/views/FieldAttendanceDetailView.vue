@@ -239,7 +239,7 @@ const subtitle = computed(() => {
 });
 
 const breadcrumbs = computed(() => [
-	{ label: "Redtra Suite", to: "/" },
+	{ label: "MaxPro Suite", to: "/" },
 	{ label: "Workforce", to: "/workforce" },
 	{ label: "Field Attendance", to: "/field-attendance" },
 	{ label: props.id },

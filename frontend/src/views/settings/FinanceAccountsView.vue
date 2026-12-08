@@ -38,7 +38,7 @@ async function reload() {
 onMounted(reload);
 
 const breadcrumbs = [
-	{ label: "Redtra Suite", to: "/" },
+	{ label: "MaxPro Suite", to: "/" },
 	{ label: "Settings", to: "/settings" },
 	{ label: "Bank & Cash Accounts" },
 ];

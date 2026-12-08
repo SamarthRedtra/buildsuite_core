@@ -66,7 +66,7 @@ async function onSave() {
 }
 
 const breadcrumbs = [
-	{ label: "Redtra Suite", to: "/" },
+	{ label: "MaxPro Suite", to: "/" },
 	{ label: "Workforce", to: "/workforce" },
 	{ label: "Crews", to: "/crews" },
 	{ label: "New" },

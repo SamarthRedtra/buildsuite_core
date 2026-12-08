@@ -206,7 +206,7 @@ const navGroups = computed(() => {
 	if (buildsuiteItems.length) {
 		groups.push({
 			key: "buildsuite",
-			title: "Redtra Suite",
+			title: "MaxPro Suite",
 			muted: false,
 			topSeparator: false,
 			items: buildsuiteItems,
@@ -259,7 +259,7 @@ const navGroups = computed(() => {
 						appMenuOpen ? 'bg-ink-50' : '',
 						collapsed ? 'lg:justify-center lg:px-0' : '',
 					]"
-					title="Redtra Suite"
+					title="MaxPro Suite"
 					@click="toggleAppMenu"
 				>
 					<span class="flex items-center gap-2">
@@ -267,7 +267,7 @@ const navGroups = computed(() => {
 						<span
 							class="font-semibold text-ink-900 text-sm"
 							:class="collapsed ? 'lg:hidden' : ''"
-							>Redtra Suite</span
+							>MaxPro Suite</span
 						>
 					</span>
 					<svg
@@ -292,7 +292,7 @@ const navGroups = computed(() => {
 					class="absolute left-2 right-2 top-full mt-1 z-[56] bg-white border border-ink-200 rounded-md shadow-fp-lg py-1"
 				>
 					<div class="px-3 py-2 border-b border-ink-100">
-						<div class="text-xs font-semibold text-ink-900">Redtra Suite</div>
+						<div class="text-xs font-semibold text-ink-900">MaxPro Suite</div>
 						<div class="text-[10px] text-brand-700 mt-0.5">Core edition</div>
 					</div>
 					<button

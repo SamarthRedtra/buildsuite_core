@@ -1,5 +1,5 @@
 app_name = "buildsuite_core"
-app_title = "Redtra Suite"
+app_title = "MaxPro Suite"
 app_publisher = "Infraholic Innovations Pvt. Ltd"
 app_description = "A construction operating system built on Frappe"
 app_email = "app@buildsuite.io"

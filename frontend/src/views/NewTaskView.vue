@@ -135,7 +135,7 @@ function cancel() {
 }
 
 const breadcrumbs = [
-	{ label: "Redtra Suite", to: "/" },
+	{ label: "MaxPro Suite", to: "/" },
 	{ label: "Task", to: "/tasks" },
 	{ label: "New" },
 ];

@@ -198,7 +198,7 @@ async function onSave() {
 }
 
 const breadcrumbs = computed(() => [
-	{ label: "Redtra Suite", to: "/" },
+	{ label: "MaxPro Suite", to: "/" },
 	{ label: "Procurement", to: "/procurement" },
 	{ label: "Material Consumption", to: "/material-consumption" },
 	{ label: editing.value ? props.id : "New" },

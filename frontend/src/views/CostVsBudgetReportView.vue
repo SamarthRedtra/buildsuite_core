@@ -121,7 +121,7 @@ function printReport() {
 }
 
 const breadcrumbs = [
-	{ label: "Redtra Suite", to: "/" },
+	{ label: "MaxPro Suite", to: "/" },
 	{ label: "Cost vs Budget by Cost Code" },
 ];
 </script>

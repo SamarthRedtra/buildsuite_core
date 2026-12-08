@@ -23,9 +23,9 @@ def _has_app_permission(log_denial: bool = True) -> bool:
 
 	if log_denial:
 		frappe.log_error(
-			title="Redtra Suite access denied",
+			title="MaxPro Suite access denied",
 			message=_(
-				"User {0} attempted to access Redtra Suite without an allowed role.",
+				"User {0} attempted to access MaxPro Suite without an allowed role.",
 				[frappe.session.user],
 			),
 		)

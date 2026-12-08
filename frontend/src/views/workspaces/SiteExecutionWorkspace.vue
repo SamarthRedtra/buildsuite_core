@@ -180,7 +180,7 @@ onMounted(async () => {
 					Open Workspace Structure Settings →
 				</RouterLink>
 				<div v-else class="text-[11px] text-ink-400 italic">
-					Contact your Redtra Suite administrator to enable.
+					Contact your MaxPro Suite administrator to enable.
 				</div>
 			</div>
 

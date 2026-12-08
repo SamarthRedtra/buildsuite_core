@@ -140,7 +140,7 @@ async function onDelete() {
 }
 
 const breadcrumbs = computed(() => [
-	{ label: "Redtra Suite", to: "/" },
+	{ label: "MaxPro Suite", to: "/" },
 	{ label: "Equipment", to: "/equipment" },
 	{ label: "Machinery", to: "/machinery" },
 	{ label: doc.value?.machinery_name || props.id },

@@ -1,7 +1,7 @@
 {
   "name": "buildsuite_core",
   "version": "0.0.1",
-  "description": "Redtra Suite",
+  "description": "MaxPro Suite",
   "type": "module",
   "private": true,
   "scripts": {

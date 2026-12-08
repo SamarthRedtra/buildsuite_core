@@ -290,7 +290,7 @@ const saveLabel = computed(() =>
 	saving.value ? "Saving…" : isEdit.value ? "Save changes" : "Create MB"
 );
 const breadcrumbs = computed(() => [
-	{ label: "Redtra Suite", to: "/" },
+	{ label: "MaxPro Suite", to: "/" },
 	{ label: "Subcontract", to: "/subcontract" },
 	{ label: "Measurement Books", to: "/measurement-books" },
 	...(isEdit.value

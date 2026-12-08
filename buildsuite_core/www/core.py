@@ -19,16 +19,16 @@ def get_context():
 		frappe.local.flags.redirect_location = f"/login?redirect-to=/{APP_ROUTE}"
 		raise frappe.Redirect(http_status_code=302)  # temporary: never cache a login bounce
 	if not has_app_permission():
-		frappe.throw(_("You do not have permission to access Redtra Suite"), frappe.PermissionError)
+		frappe.throw(_("You do not have permission to access MaxPro Suite"), frappe.PermissionError)
 
 	context = frappe._dict()
 	context.boot = get_boot()
 	context.frontend_assets = get_frontend_assets()
-	context.title = "Redtra Suite"
+	context.title = "MaxPro Suite"
 	context.favicon = "/assets/buildsuite_core/images/bs-icon.svg"
 	context.meta = {
-		"title": "Redtra Suite",
-		"description": "Construction operations workspace for Redtra Suite",
+		"title": "MaxPro Suite",
+		"description": "Construction operations workspace for MaxPro Suite",
 	}
 	return context
 
@@ -40,7 +40,7 @@ def get_context_for_dev():
 	if not frappe.conf.developer_mode:
 		frappe.throw(_("This method is only meant for developer mode"))
 	if not has_app_permission():
-		frappe.throw(_("You do not have permission to access Redtra Suite"), frappe.PermissionError)
+		frappe.throw(_("You do not have permission to access MaxPro Suite"), frappe.PermissionError)
 	return get_boot()
 
 

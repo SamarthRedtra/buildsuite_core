@@ -290,7 +290,7 @@ const taskModalOpen = ref(false);
 
 const breadcrumbs = computed(() => {
 	const out = [
-		{ label: "Redtra Suite", to: "/" },
+		{ label: "MaxPro Suite", to: "/" },
 		{ label: "Work Package", to: "/work-packages" },
 	];
 	if (project.value)

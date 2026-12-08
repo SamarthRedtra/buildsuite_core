@@ -199,7 +199,7 @@ def seed_workspace_reports():
 
 
 def seed_workspace_doctypes():
-	"""Expose system-owned operational records through Redtra Suite's generic record UI."""
+	"""Expose system-owned operational records through MaxPro Suite's generic record UI."""
 	settings = frappe.get_single("Workspace Setting")
 	if any(row.document_type == "Labour Cost Sheet" for row in settings.doctypes):
 		return

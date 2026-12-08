@@ -65,7 +65,7 @@
   },
   {
    "default": "0",
-   "description": "Send everyone except Administrator to Redtra Suite (/core) when they open the ERPNext desk (/app, /desk). Login also lands on /core.",
+   "description": "Send everyone except Administrator to MaxPro Suite (/core) when they open the ERPNext desk (/app, /desk). Login also lands on /core.",
    "fieldname": "hide_desk",
    "fieldtype": "Check",
    "label": "Hide ERPNext Desk"

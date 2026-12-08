@@ -87,7 +87,7 @@ const columns = [
 ];
 
 const breadcrumbs = [
-	{ label: "Redtra Suite", to: "/" },
+	{ label: "MaxPro Suite", to: "/" },
 	{ label: "Equipment", to: "/equipment" },
 	{ label: "Machinery Usage" },
 ];

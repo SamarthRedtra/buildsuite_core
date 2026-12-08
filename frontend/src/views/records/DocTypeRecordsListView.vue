@@ -66,7 +66,7 @@ function selectOptions(f) {
 }
 
 const breadcrumbs = computed(() => [
-	{ label: "Redtra Suite", to: "/" },
+	{ label: "MaxPro Suite", to: "/" },
 	{ label: config.value?.label || props.doctype },
 ]);
 

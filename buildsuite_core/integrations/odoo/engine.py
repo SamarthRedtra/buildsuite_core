@@ -78,12 +78,10 @@ def is_enabled():
 
 
 def build_client(settings):
-	return OdooClient(
-		settings.odoo_url,
-		settings.database,
-		settings.login,
-		settings.get_password("api_key", raise_exception=False),
-	)
+	# The key may live in site_config.json (`odoo_api_key`) so it never has to be typed into a form
+	# or shipped in a patch. A key saved on the settings form wins.
+	api_key = settings.get_password("api_key", raise_exception=False) or frappe.conf.get("odoo_api_key")
+	return OdooClient(settings.odoo_url, settings.database, settings.login, api_key)
 
 
 # --- sync records -------------------------------------------------------------------

@@ -13,7 +13,7 @@ defineProps({
 <template>
 	<img
 		src="/buildsuite-logo.png"
-		alt="Redtra Suite"
+		alt="MaxPro Suite"
 		:width="size"
 		:height="size"
 		:style="`width:${size}px;height:${size}px;`"

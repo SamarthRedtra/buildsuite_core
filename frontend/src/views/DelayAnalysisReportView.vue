@@ -102,7 +102,7 @@ const TABS = [
 ];
 
 const breadcrumbs = [
-	{ label: "Redtra Suite", to: "/" },
+	{ label: "MaxPro Suite", to: "/" },
 	{ label: "Site Execution", to: "/site-execution" },
 	{ label: "Delay Analysis" },
 ];

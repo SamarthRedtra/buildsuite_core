@@ -628,3 +628,12 @@ class TestOdooSync(BuildSuiteTestCase):
 		client, _ = self._client({"jsonrpc": "2.0", "result": False})
 		with self.assertRaises(OdooAuthError):
 			client.authenticate()
+
+	def test_api_key_falls_back_to_site_config(self):
+		settings = frappe._dict(odoo_url="https://odoo.example", database="db", login="api@example.com")
+		settings.get_password = lambda *a, **k: None
+		with patch.dict(frappe.local.conf, {"odoo_api_key": "FROM-SITE-CONFIG"}):
+			self.assertEqual(engine.build_client(settings)._api_key, "FROM-SITE-CONFIG")
+		settings.get_password = lambda *a, **k: "FROM-FORM"
+		with patch.dict(frappe.local.conf, {"odoo_api_key": "FROM-SITE-CONFIG"}):
+			self.assertEqual(engine.build_client(settings)._api_key, "FROM-FORM")

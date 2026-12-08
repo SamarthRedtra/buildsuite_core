@@ -126,7 +126,7 @@ def _ensure_account(account_name, parent_like, root_type):
 
 
 def _navigation():
-	"""Hide the ERPNext desk and make Redtra Suite the default app."""
+	"""Hide the ERPNext desk and make MaxPro Suite the default app."""
 	settings = frappe.get_single("BuildSuite Core Settings")
 	if not cint(settings.get("hide_desk")):
 		settings.hide_desk = 1

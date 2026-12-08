@@ -748,7 +748,7 @@ async function confirmDelete() {
 
 const breadcrumbs = computed(() => {
 	const out = [
-		{ label: "Redtra Suite", to: "/" },
+		{ label: "MaxPro Suite", to: "/" },
 		{ label: "Task", to: "/tasks" },
 	];
 	if (project.value)
