@@ -88,6 +88,55 @@ def boq_to_sales_order(boq, payload=None):
 
 
 @frappe.whitelist()
+def boq_to_quotation(boq, payload=None):
+	"""Turn a priced BOQ into a client Quotation — the commercial offer the estimate produces,
+	the CRM step between the BOQ and the Sales Order. Mirrors boq_to_sales_order: one headline
+	contract line at the BOQ's priced total, linked both ways (BOQ.custom_quotation and the
+	Quotation's BuildSuite BOQ / Project). Idempotent on the BOQ's existing quotation."""
+	data = frappe.parse_json(payload) if payload else {}
+	doc = frappe.get_doc("BOQ", boq)
+	doc.check_permission("read")
+	if not frappe.has_permission("Quotation", "create"):
+		frappe.throw(_("You are not permitted to create a Quotation."), frappe.PermissionError)
+	if doc.status not in ("Submitted", "Approved"):
+		frappe.throw(_("Only a Submitted or Approved BOQ can create a Quotation."))
+	if doc.get("custom_quotation") and frappe.db.exists("Quotation", doc.custom_quotation):
+		return {"quotation": doc.custom_quotation, "already_created": True}
+
+	project = frappe.get_doc("Project", doc.project)
+	customer = data.get("customer") or project.customer
+	if not customer:
+		frappe.throw(_("The Project needs a Customer before creating its Quotation."))
+
+	item_code = ensure_contract_item()
+	qo = frappe.new_doc("Quotation")
+	qo.quotation_to = "Customer"
+	qo.party_name = customer
+	qo.company = doc.company or project.company
+	qo.order_type = "Sales"
+	qo.custom_project = doc.project
+	qo.custom_buildsuite_boq = doc.name
+	qo.transaction_date = data.get("transaction_date") or nowdate()
+	qo.valid_till = data.get("valid_till") or frappe.utils.add_days(qo.transaction_date, 30)
+	qo.currency = frappe.db.get_value("Company", qo.company, "default_currency")
+	qo.append(
+		"items",
+		{
+			"item_code": item_code,
+			"description": doc.title,
+			"qty": 1,
+			"rate": flt(doc.planned_amount) + flt(doc.margin_amount),
+		},
+	)
+	qo.flags.ignore_permissions = True
+	qo.set_missing_values()
+	qo.calculate_taxes_and_totals()
+	qo.insert()
+	frappe.db.set_value("BOQ", doc.name, "custom_quotation", qo.name, update_modified=False)
+	return {"quotation": qo.name, "boq": doc.name, "grand_total": flt(qo.grand_total)}
+
+
+@frappe.whitelist()
 def sales_order_to_progress_invoice(sales_order, billing_percentage=100, posting_date=None):
 	from erpnext.selling.doctype.sales_order.sales_order import make_sales_invoice
 

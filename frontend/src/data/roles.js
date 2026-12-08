@@ -127,6 +127,22 @@ export const ROLES = [
 //    null          — —   hidden
 // =====================================================================
 export const WORKSPACE_VISIBILITY = {
+	// CRM — the Lead → Customer → Quotation pipeline that precedes estimation. Director + Estimator
+	// run it (mirrors the backend setup_crm_permissions).
+	crm: {
+		director: "full",
+		pm: null,
+		estimator: "full",
+		qs: null,
+		"site-engineer": null,
+		foreman: null,
+		procurement: null,
+		"store-keeper": null,
+		accountant: null,
+		"hr-manager": null,
+		admin: "full",
+		bsa: "full",
+	},
 	"site-execution": {
 		director: "full",
 		pm: "full",
@@ -312,6 +328,7 @@ export const WORKSPACE_VISIBILITY = {
 // Site Execution; SCOs are reached via the merged workspace's shortcut tile.
 const BUILDSUITE_WORKSPACES = [
 	"site-execution",
+	"crm",
 	"estimation",
 	"procurement",
 	"subcontract",
@@ -342,7 +359,7 @@ export const WORKSPACE_ORDER = {
 		"assets",
 		"hr",
 	],
-	estimator: ["estimation", "site-execution", "project-finance", "hr", "subcontract"],
+	estimator: ["crm", "estimation", "site-execution", "project-finance", "hr", "subcontract"],
 	qs: ["estimation", "subcontract", "site-execution", "project-finance", "hr"],
 	"site-engineer": [
 		"site-execution",
@@ -636,6 +653,17 @@ const _MODULE_ACCESS = {
 		create: ["director", "pm", "estimator", "qs", "admin", "bsa"],
 		read: ["director", "pm", "estimator", "qs", "procurement", "admin", "bsa"],
 	},
+	// CRM — Lead pipeline + Quotation (backend LEAD_OPPORTUNITY_ROLE_PERMS / QUOTATION_ROLE_PERMS).
+	// Director + Estimator run CRM; admin/bsa see everything.
+	lead: {
+		create: ["director", "estimator", "admin", "bsa"],
+		read: ["director", "estimator", "admin", "bsa"],
+	},
+	quotation: {
+		create: ["director", "estimator", "admin", "bsa"],
+		submit: ["director", "estimator", "admin", "bsa"],
+		read: ["director", "estimator", "admin", "bsa"],
+	},
 	// Subcontract
 	subcontractor: {
 		// Site Engineer has no Subcontractors screen (per the Site Engineer ruling). Its bare
@@ -808,7 +836,19 @@ const _MODULE_ACCESS = {
 		// Procurement / Estimator / HR RAISE only (create+read, no write/delete). So edit excludes
 		// the raise-only roles and del is finance-only — both must be explicit, else they default
 		// to the full create set and render Edit/Delete buttons the server rejects.
-		create: ["director", "pm", "accountant", "site-engineer", "foreman", "store-keeper", "procurement", "estimator", "hr-manager", "admin", "bsa"],
+		create: [
+			"director",
+			"pm",
+			"accountant",
+			"site-engineer",
+			"foreman",
+			"store-keeper",
+			"procurement",
+			"estimator",
+			"hr-manager",
+			"admin",
+			"bsa",
+		],
 		edit: ["director", "pm", "accountant", "site-engineer", "foreman", "admin", "bsa"],
 		del: ["director", "pm", "accountant", "admin", "bsa"],
 		read: [
@@ -830,7 +870,20 @@ const _MODULE_ACCESS = {
 		// Expense Entry (EXPENSE_ENTRY_ROLE_PERMS). Director/PM/Accountant own it (_FULL_SUB);
 		// Site Engineer + Foreman create+edit drafts (no delete/submit); Store Keeper/Procurement/
 		// QS/Estimator/HR RAISE only (create+read, no write/delete/submit). Finance submits.
-		create: ["director", "pm", "accountant", "site-engineer", "foreman", "store-keeper", "procurement", "qs", "estimator", "hr-manager", "admin", "bsa"],
+		create: [
+			"director",
+			"pm",
+			"accountant",
+			"site-engineer",
+			"foreman",
+			"store-keeper",
+			"procurement",
+			"qs",
+			"estimator",
+			"hr-manager",
+			"admin",
+			"bsa",
+		],
 		edit: ["director", "pm", "accountant", "site-engineer", "foreman", "admin", "bsa"],
 		del: ["director", "pm", "accountant", "admin", "bsa"],
 		submit: ["director", "pm", "accountant", "admin", "bsa"],

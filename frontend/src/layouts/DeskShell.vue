@@ -92,6 +92,7 @@ const WORKSPACES = {
 		icon: "🏗️",
 		group: "buildsuite",
 	},
+	crm: { name: "CRM", to: "/crm", icon: "🎯", group: "buildsuite" },
 	estimation: { name: "Estimation", to: "/estimation", icon: "📐", group: "buildsuite" },
 	procurement: { name: "Procurement", to: "/procurement", icon: "🛒", group: "buildsuite" },
 	subcontract: { name: "Subcontract", to: "/subcontract", icon: "🤝", group: "buildsuite" },

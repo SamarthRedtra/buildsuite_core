@@ -3,7 +3,10 @@ import { parseFrappeError } from "@/utils/frappeError";
 
 async function call(module, method, args) {
 	try {
-		return await frappeRequest({ url: `buildsuite_core.api.${module}.${method}`, params: args });
+		return await frappeRequest({
+			url: `buildsuite_core.api.${module}.${method}`,
+			params: args,
+		});
 	} catch (err) {
 		throw new Error(parseFrappeError(err).summary || "Request failed.");
 	}
@@ -11,6 +14,8 @@ async function call(module, method, args) {
 
 export const boqToSalesOrder = (boq, payload = {}) =>
 	call("contract", "boq_to_sales_order", { boq, payload: JSON.stringify(payload) });
+export const boqToQuotation = (boq, payload = {}) =>
+	call("contract", "boq_to_quotation", { boq, payload: JSON.stringify(payload) });
 export const salesOrderToProgressInvoice = (salesOrder, billingPercentage, postingDate) =>
 	call("contract", "sales_order_to_progress_invoice", {
 		sales_order: salesOrder,

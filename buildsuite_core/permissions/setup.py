@@ -1153,6 +1153,27 @@ def setup_mobile_permissions():
 	_upgrade_role_perms("UOM", _mobile_perm(eng_fore_pm, _MOBILE_SR), sr)
 
 
+# --- CRM (Lead -> Customer -> Quotation) --------------------------------------------------
+# The CRM pipeline that precedes estimation. Director and Estimator run it; the Estimator owns
+# tenders, so they create/qualify/convert leads and build quotations from BOQs.
+_CRM_ROLES = ("BuildSuite Director", "BuildSuite Estimator")
+LEAD_OPPORTUNITY_ROLE_PERMS = {role: _FULL for role in _CRM_ROLES}
+QUOTATION_ROLE_PERMS = {role: _FULL_SUB for role in _CRM_ROLES}
+# Contact / Address / Customer are shared link masters read by many roles — upgrade the CRM
+# writers (create a customer + contact on conversion) without revoking the readers.
+_CRM_WRITER = {"read": 1, "write": 1, "create": 1}
+CRM_LINK_WRITER_PERMS = {role: _CRM_WRITER for role in _CRM_ROLES}
+
+
+def setup_crm_permissions():
+	_apply_role_perms("Lead", LEAD_OPPORTUNITY_ROLE_PERMS)
+	_apply_role_perms("Opportunity", LEAD_OPPORTUNITY_ROLE_PERMS)
+	_apply_role_perms("Quotation", QUOTATION_ROLE_PERMS, ptypes=_SUBMIT_PTYPES)
+	_upgrade_role_perms("Contact", CRM_LINK_WRITER_PERMS)
+	_upgrade_role_perms("Address", CRM_LINK_WRITER_PERMS)
+	_upgrade_role_perms("Customer", CRM_LINK_WRITER_PERMS)
+
+
 def setup_record_permissions():
 	"""Seed roles + DocPerms for every BuildSuite-scoped doctype."""
 	from buildsuite_core.buildsuite_core.doctype.persona.seed_personas import repair_default_personas
@@ -1176,6 +1197,7 @@ def setup_record_permissions():
 	setup_workforce_permissions()
 	setup_equipment_permissions()
 	setup_project_finance_permissions()
+	setup_crm_permissions()  # Lead -> Customer -> Quotation pipeline (Director + Estimator)
 	setup_mobile_permissions()  # extra DocPerms for the companion mobile app (layered)
 	_ensure_role(WORKFLOW_EDITOR_ROLE)
 	setup_stage_planning_workflow()

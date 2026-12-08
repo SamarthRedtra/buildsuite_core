@@ -28,6 +28,55 @@ CUSTOM_FIELD = {
 			"module": "BuildSuite Core",
 		},
 	],
+	# --- CRM: Lead -> Customer -> Quotation (from the priced BOQ) -> Sales Order ---
+	# The BOQ holds the authoritative link to the Quotation it produced; the Quotation
+	# carries back-links to that BOQ and the Project so the whole chain is traceable.
+	"BOQ": [
+		{
+			"fieldname": "custom_quotation",
+			"fieldtype": "Link",
+			"label": "Quotation",
+			"options": "Quotation",
+			"insert_after": "sales_order",
+			"read_only": 1,
+			"no_copy": 1,
+			"module": "BuildSuite Core",
+		},
+	],
+	"Quotation": [
+		{
+			"fieldname": "custom_buildsuite_boq",
+			"fieldtype": "Link",
+			"label": "BuildSuite BOQ",
+			"options": "BOQ",
+			"insert_after": "order_type",
+			"read_only": 1,
+			"no_copy": 1,
+			"module": "BuildSuite Core",
+		},
+		{
+			"fieldname": "custom_project",
+			"fieldtype": "Link",
+			"label": "Project",
+			"options": "Project",
+			"insert_after": "custom_buildsuite_boq",
+			"read_only": 1,
+			"no_copy": 1,
+			"module": "BuildSuite Core",
+		},
+	],
+	# A Lead closed as Lost keeps its reason for pipeline reporting (ERPNext Lead has no
+	# native lost-reason field).
+	"Lead": [
+		{
+			"fieldname": "custom_lost_reason",
+			"fieldtype": "Small Text",
+			"label": "Lost Reason",
+			"insert_after": "status",
+			"no_copy": 1,
+			"module": "BuildSuite Core",
+		},
+	],
 	"Project": [
 		{
 			"fieldname": "custom_project_id",

@@ -49,3 +49,4 @@ buildsuite_core.patches.seed_labour_cost_sheet_permissions # 2026-09-17 attendan
 buildsuite_core.patches.seed_labour_cost_workspace # 2026-09-17 Redtra Suite workforce route
 buildsuite_core.patches.configure_odoo_test_connection # 2026-12-08 MAX PRO demo_test handover defaults
 buildsuite_core.patches.rename_maxpro_suite_brand_labels # 2026-12-08 display brand Redtra Suite -> MaxPro Suite
+buildsuite_core.patches.seed_crm_permissions # 2026-12-09 CRM Lead->Customer->Quotation perms
