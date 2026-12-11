@@ -1,20 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
-  <title id="title">MaxPro Suite</title>
-  <desc id="desc">A white M with motion lines on a MaxPro blue rounded square.</desc>
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#2A7DF4"/>
-      <stop offset="1" stop-color="#1551B0"/>
-    </linearGradient>
-  </defs>
-  <rect width="256" height="256" rx="56" fill="url(#g)"/>
-  <g stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <g opacity="0.85">
-      <path d="M56 95 L85 95" stroke-width="14"/>
-      <path d="M46 128 L85 128" stroke-width="14"/>
-      <path d="M56 161 L85 161" stroke-width="14"/>
-    </g>
-    <path d="M113 179 L113 90 L148 138 L184 90 L184 179" stroke-width="27"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="title desc">
+<title id="title">MaxPro Suite</title>
+<desc id="desc">Three blue MaxPro motion lines.</desc>
+<rect width="512" height="512" fill="#FFFFFF"/>
+<polygon points="294.2,154.6 436.5,154.6 415.2,176.0 272.9,176.0" fill="#0272FA" stroke="#0272FA" stroke-width="17.8" stroke-linejoin="round"/>
+<polygon points="175.1,245.3 399.2,245.3 377.8,266.7 153.7,266.7" fill="#0272FA" stroke="#0272FA" stroke-width="17.8" stroke-linejoin="round"/>
+<polygon points="96.8,336.0 363.6,336.0 342.3,357.4 75.5,357.4" fill="#0272FA" stroke="#0272FA" stroke-width="17.8" stroke-linejoin="round"/>
 </svg>
