@@ -1,7 +1,7 @@
 <script setup>
-// BuildSuite brand icon — the MaxPro mark: a white M with motion lines on a blue rounded
-// square (public/maxpro-logo.svg), vector so it stays crisp at every size. The brand blue
-// (#2A7DF4 → #1551B0) is the single source of visual truth throughout the prototype.
+// BuildSuite brand icon — the MaxPro mark: the three blue motion lines
+// (public/maxpro-mark.svg), vector so it stays crisp at every size. Filename is bumped on
+// each artwork change to defeat browser/CDN caching of the fixed path.
 
 defineProps({
 	size: { type: [String, Number], default: 28 },
@@ -10,7 +10,7 @@ defineProps({
 
 <template>
 	<img
-		src="/maxpro-logo.svg"
+		src="/maxpro-mark.svg"
 		alt="MaxPro Suite"
 		:width="size"
 		:height="size"
