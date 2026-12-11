@@ -1192,6 +1192,7 @@ const breadcrumbs = computed(() => {
 							type="button"
 							class="text-xs px-2 py-1 border border-ink-200 bg-white hover:bg-ink-50"
 							style="border-radius: 2px"
+							data-tour="boq-create-quotation"
 							@click="createQuotation"
 						>
 							{{

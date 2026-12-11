@@ -94,6 +94,30 @@ def _supplier_bills(user, since, docstatus=None):
 
 
 CHECKS = {
+	# CRM
+	"lead_created": lambda u, s: _made("Lead", u, s),
+	"lead_note_added": lambda u, s: bool(
+		frappe.get_all(
+			"Comment",
+			filters={
+				"reference_doctype": "Lead",
+				"comment_type": "Comment",
+				"owner": u,
+				"creation": (">=", s),
+			},
+			limit=1,
+		)
+	),
+	"lead_qualified": lambda u, s: _touched("Lead", u, s, status="Interested"),
+	"lead_assigned": lambda u, s: bool(
+		frappe.get_all(
+			"ToDo",
+			filters={"assigned_by": u, "reference_type": "Lead", "creation": (">=", s)},
+			limit=1,
+		)
+	),
+	"lead_converted": lambda u, s: _made("Customer", u, s, lead_name=("is", "set")),
+	"quotation_from_boq": lambda u, s: _made("Quotation", u, s, custom_buildsuite_boq=("is", "set")),
 	# Estimation
 	"rate_created": lambda u, s: _made("Construction Rate Master", u, s),
 	"boq_created": lambda u, s: _made("BOQ", u, s),

@@ -192,7 +192,7 @@ function fmtWhen(s) {
 							>
 							<span class="text-xs text-ink-500 font-mono">{{ lead.id }}</span>
 						</div>
-						<div v-if="canWrite && isOpen" class="flex items-center gap-1.5">
+						<div v-if="canWrite && isOpen" class="flex items-center gap-1.5" data-tour="lead-qualify">
 							<span class="text-[11px] text-ink-500 mr-1">Qualify:</span>
 							<button
 								v-for="s in OPEN_STAGES"
@@ -237,6 +237,7 @@ function fmtWhen(s) {
 								type="button"
 								class="desk-save-btn"
 								:disabled="busy"
+								data-tour="lead-convert"
 								@click="convertOpen = !convertOpen"
 							>
 								Convert to customer
@@ -364,7 +365,7 @@ function fmtWhen(s) {
 					>
 						Activity
 					</h2>
-					<div v-if="canWrite" class="flex items-start gap-2 mb-4">
+					<div v-if="canWrite" class="flex items-start gap-2 mb-4" data-tour="lead-add-note">
 						<select
 							v-model="noteType"
 							class="text-xs px-2 py-1.5 border border-ink-200 rounded-md bg-white text-ink-700"
@@ -418,6 +419,7 @@ function fmtWhen(s) {
 				<div
 					v-if="canWrite && lead.stage !== 'Lost'"
 					class="border border-ink-200 rounded-lg bg-white p-4"
+					data-tour="lead-assign"
 				>
 					<h2
 						class="text-[11px] font-semibold uppercase tracking-wider text-ink-700 mb-3"

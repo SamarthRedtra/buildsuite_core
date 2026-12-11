@@ -13,10 +13,19 @@ from buildsuite_core.tests.base import BuildSuiteTestCase
 
 class TestLearningCatalog(BuildSuiteTestCase):
 	def test_course_shape(self):
-		self.assertEqual(len(catalog.MODULES), 7)
-		self.assertEqual(catalog.LESSON_COUNT, 30)
+		self.assertEqual(len(catalog.MODULES), 8)
+		self.assertEqual(catalog.LESSON_COUNT, 34)
 		counts = [len(m["lessons"]) for m in catalog.MODULES]
-		self.assertEqual(counts, [5, 7, 5, 3, 4, 2, 4])
+		self.assertEqual(counts, [4, 5, 7, 5, 3, 4, 2, 4])
+		# CRM is the first module — the pipeline that precedes estimation.
+		self.assertEqual(catalog.MODULES[0]["id"], "crm")
+
+	def test_crm_module(self):
+		crm = {m["id"]: m for m in catalog.MODULES}["crm"]["lessons"]
+		self.assertEqual([les["id"] for les in crm], ["crm-lead", "crm-work", "crm-convert", "crm-quote"])
+		self.assertEqual([les["xp"] for les in crm], [55, 85, 75, 65])
+		self.assertEqual([len(les["steps"]) for les in crm], [2, 3, 2, 2])
+		self.assertEqual(sum(les["xp"] for les in crm), 280)
 
 	def test_reference_modules_match_the_study(self):
 		by_id = {m["id"]: m for m in catalog.MODULES}
@@ -31,7 +40,7 @@ class TestLearningCatalog(BuildSuiteTestCase):
 		self.assertEqual(est[0]["steps"][0]["xp"], 5)
 
 	def test_ids_xp_and_checks_are_consistent(self):
-		self.assertEqual(len(catalog.LESSONS), 30)
+		self.assertEqual(len(catalog.LESSONS), 34)
 		for les in catalog.LESSONS.values():
 			self.assertEqual(les["xp"], sum(s["xp"] for s in les["steps"]))
 			step_ids = [s["id"] for s in les["steps"]]

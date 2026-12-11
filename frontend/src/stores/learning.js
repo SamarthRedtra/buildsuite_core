@@ -89,7 +89,7 @@ function scoreLesson(query, lesson, module) {
 export const useLearningStore = defineStore("learning", {
 	state: () => ({
 		loaded: false,
-		catalog: { modules: [], total_xp: 0, lesson_count: 30 },
+		catalog: { modules: [], total_xp: 0, lesson_count: 34 },
 		levels: [],
 		profile: {
 			learning_mode: 0,
