@@ -1599,8 +1599,8 @@ onBeforeUnmount(() => {
 											'px',
 										top: '2px',
 										height: '10px',
-										background: 'rgba(22, 163, 74, 0.18)',
-										border: '1px solid rgba(22, 163, 74, 0.55)',
+										background: 'rgba(26, 102, 219, 0.18)',
+										border: '1px solid rgba(26, 102, 219, 0.55)',
 										borderRadius: '2px',
 									}"
 									:title="
@@ -1918,7 +1918,7 @@ onBeforeUnmount(() => {
 										:fill="
 											b.task.progress === 100 ||
 											b.task.status === 'Completed'
-												? '#16A34A'
+												? '#1A66DB'
 												: b.task.schedule_conflict
 												? '#DC2626'
 												: diamondBaseFill
@@ -1981,7 +1981,7 @@ onBeforeUnmount(() => {
 									:y1="depGhost.y1"
 									:x2="depGhost.x2"
 									:y2="depGhost.y2"
-									stroke="#16A34A"
+									stroke="#1A66DB"
 									stroke-width="2"
 									stroke-dasharray="4 4"
 								/>
@@ -2019,7 +2019,7 @@ onBeforeUnmount(() => {
 										top: '0px',
 										bottom: '0px',
 										width: '0',
-										borderLeft: '2px dashed rgba(22, 163, 74, 0.7)',
+										borderLeft: '2px dashed rgba(26, 102, 219, 0.7)',
 										zIndex: 3,
 									}"
 								></div>
@@ -2030,7 +2030,7 @@ onBeforeUnmount(() => {
 										top: '0px',
 										bottom: '0px',
 										width: '0',
-										borderLeft: '2px dashed rgba(22, 163, 74, 0.7)',
+										borderLeft: '2px dashed rgba(26, 102, 219, 0.7)',
 										zIndex: 3,
 									}"
 								></div>
@@ -2297,7 +2297,7 @@ onBeforeUnmount(() => {
 
 <style>
 .hit-fat:hover + path[stroke] {
-	stroke: #15803d !important;
+	stroke: #1551B0 !important;
 }
 /* Inline date inputs in the left-pane row. Transparent track + color: inherit so
    the row's theme text shows through, and color-scheme flips on html.dark so the
@@ -2317,8 +2317,8 @@ onBeforeUnmount(() => {
 }
 .schedule-date-input:focus {
 	outline: none;
-	border-color: #16a34a;
-	box-shadow: 0 0 0 1px rgba(22, 163, 74, 0.2);
+	border-color: #1A66DB;
+	box-shadow: 0 0 0 1px rgba(26, 102, 219, 0.2);
 }
 .schedule-date-input:disabled {
 	opacity: 0.55;
@@ -2329,7 +2329,7 @@ html.dark .schedule-date-input {
 	color-scheme: dark;
 }
 html.dark .schedule-date-input:focus {
-	border-color: #4ade80;
+	border-color: #5A97FF;
 	box-shadow: 0 0 0 1px rgba(74, 222, 128, 0.25);
 }
 /* S175 — In Delay track: the same amber wash in both light and dark mode

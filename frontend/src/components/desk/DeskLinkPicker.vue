@@ -383,8 +383,8 @@ function onQueryUpdate(value) {
 }
 
 .desk-link-picker-popover input.form-input:focus {
-	border-color: #16a34a !important;
-	box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.2) !important;
+	border-color: #1A66DB !important;
+	box-shadow: 0 0 0 2px rgba(26, 102, 219, 0.2) !important;
 }
 
 /* Fix the 'x' button alignment in the search bar */

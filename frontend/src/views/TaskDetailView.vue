@@ -797,7 +797,7 @@ usePageTitle(() => task.value?.name);
 				v-if="task.status !== 'Completed' && canEditRecord('task', task)"
 				type="button"
 				class="text-xs px-2.5 py-1 border border-ink-200 bg-white hover:bg-ink-50"
-				style="border-radius: 6px; color: #15803d"
+				style="border-radius: 6px; color: #1551B0"
 				@click="quickStatus('Completed')"
 			>
 				Mark complete

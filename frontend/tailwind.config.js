@@ -9,19 +9,19 @@ export default {
 				mono: ["JetBrains Mono", "ui-monospace", "monospace"],
 			},
 			colors: {
-				// BuildSuite brand — derived from the green B hexagon logo
+				// BuildSuite brand — MaxPro Technology blue (electric azure → deep navy)
 				brand: {
-					50: "#F0FDF4",
-					100: "#DCFCE7",
-					200: "#BBF7D0",
-					300: "#86EFAC",
-					400: "#4ADE80",
-					500: "#22C55E",
-					600: "#16A34A",
-					700: "#15803D",
-					800: "#166534",
-					900: "#14532D",
-					950: "#052E16",
+					50: "#EFF5FF",
+					100: "#D9E8FF",
+					200: "#BCD6FF",
+					300: "#8DB9FF",
+					400: "#5A97FF",
+					500: "#2A7DF4",
+					600: "#1A66DB",
+					700: "#1551B0",
+					800: "#133F82",
+					900: "#0F2E5E",
+					950: "#0A1C3A",
 				},
 				ink: {
 					50: "#F8FAFC",

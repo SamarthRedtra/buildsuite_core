@@ -143,7 +143,7 @@ const alerts = computed(() => {
 			<!-- Mobile-style greeting card -->
 			<div
 				class="rounded-2xl p-5 text-white shadow-fp-lg"
-				style="background-image: linear-gradient(135deg, #16a34a 0%, #15803d 100%)"
+				style="background-image: linear-gradient(135deg, #1A66DB 0%, #1551B0 100%)"
 			>
 				<div
 					class="flex items-center gap-2 text-xs opacity-90 uppercase tracking-wider font-medium"

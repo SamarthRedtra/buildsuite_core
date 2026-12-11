@@ -1,9 +1,7 @@
 <script setup>
-// BuildSuite brand icon — renders the literal logo image from public/buildsuite-logo.png.
-// Previously drawn as an inline SVG path approximation of the angular B; switched to
-// <img> against the user-provided image for pixel-perfect fidelity (S18 follow-up).
-// The brand color (#16A34A / brand-600) and the icon's geometry are the single source
-// of visual truth for BuildSuite throughout the prototype.
+// BuildSuite brand icon — the MaxPro mark: a white M with motion lines on a blue rounded
+// square (public/maxpro-logo.svg), vector so it stays crisp at every size. The brand blue
+// (#2A7DF4 → #1551B0) is the single source of visual truth throughout the prototype.
 
 defineProps({
 	size: { type: [String, Number], default: 28 },
@@ -12,7 +10,7 @@ defineProps({
 
 <template>
 	<img
-		src="/buildsuite-logo.png"
+		src="/maxpro-logo.svg"
 		alt="MaxPro Suite"
 		:width="size"
 		:height="size"

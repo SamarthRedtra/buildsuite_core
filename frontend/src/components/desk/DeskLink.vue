@@ -1,5 +1,5 @@
 <script setup>
-// Inline link styled to BuildSuite brand green (#16A34A + underline-on-hover) via
+// Inline link styled to BuildSuite brand blue (#1A66DB + underline-on-hover) via
 // the .desk-link utility. Use this anywhere a list cell or form field needs a
 // clickable text link inside Desk-styled pages. The color was originally Frappe
 // blue (#1976D2); revised to brand green for cross-codebase visual consistency
